@@ -45,7 +45,8 @@ def build_rows(slots: dict[str, list[dict]]) -> list[dict]:
 def render(rows: list[dict], glossary: dict[str, str]) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
     payload = json.dumps({"rows": rows, "perks": glossary}, ensure_ascii=False).replace("</", "<\\/")
-    return template.replace("__DATA__", payload).replace("__COUNT__", html.escape(str(len(rows))))
+    return (template.replace("__DATA__", payload).replace("__COUNT__", html.escape(str(len(rows))))
+            .replace("__TROOPS__", str(build_db.BASE_TROOP_SIZE)))
 
 
 def main() -> None:

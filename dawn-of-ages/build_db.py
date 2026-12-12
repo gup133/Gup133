@@ -47,6 +47,10 @@ DAMAGE_RADIUS_VALUE = 0.25       # each metre of blast radius ~ +25% damage (mor
 BLOCK_IGNORE_VALUE = 0.25        # 1% block ignore ~ 0.25% damage
 CRIT_DR_VALUE = 0.25             # 1% crit damage reduction ~ 0.25% survival
 AREA_DR_VALUE = 0.15             # 1% area damage reduction ~ 0.15% survival
+# Troop Reduction: an item with -2 takes 2 soldiers out of the unit. Fewer soldiers = less total health and less
+# total damage, so both scores are multiplied by (soldiers left / full unit). The wiki does not give the full
+# unit size: change it here (or with the "Uomini per unità" box in the HTML page).
+BASE_TROOP_SIZE = 20
 # Dual wield: the wiki gives no attack speed for off-hand daggers, nor how often thrown javelins are used.
 OFFHAND_ATTACK_SHARE = 0.5       # off-hand dagger strikes at half the main weapon's attack rate
 THROW_WINDOW_S = 60              # javelin ammo is spread over one minute of battle
@@ -202,6 +206,15 @@ def survival(combo: Combo, mythic: bool) -> float:
     return value
 
 
+def troop_reduction(combo: Combo) -> float:
+    return total(combo, "Troop Reduction")
+
+
+def troop_factor(combo: Combo, base_size: int = BASE_TROOP_SIZE) -> float:
+    """Share of the unit left after the items' Troop Reduction (at least one soldier)."""
+    return max(base_size + troop_reduction(combo), 1) / base_size
+
+
 def weapon_dps(weapon: dict) -> float:
     """Damage x attacks per minute / 60. The game's own DPS, when known (unique items), wins:
     it matches this formula except for area weapons such as the Holy Grenade."""
@@ -248,7 +261,7 @@ def item_attributes(combo: Combo) -> str:
     return " | ".join(parts)
 
 
-def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
+def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool, surv_base: float, off_base: float) -> dict:
     blunt, slash, thrust = armor_by_type(combo)
     attrs = required_attributes(combo)
     return {
@@ -264,7 +277,9 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
         "tank_score": round(TANK_WEIGHTS[0] * surv_n + TANK_WEIGHTS[1] * off_n, 1),
         "dps_score": round(DPS_WEIGHTS[0] * surv_n + DPS_WEIGHTS[1] * off_n, 1),
         "survival_score": round(surv_n, 1), "offense_score": round(off_n, 1),
-        "blunt_armor": blunt, "slash_armor": slash, "thrust_armor": thrust,
+        "troop_reduction": troop_reduction(combo), "troops": BASE_TROOP_SIZE + troop_reduction(combo),
+        "survival_base": round(surv_base, 3), "offense_base": round(off_base, 3),
+        "blunt_armor": round(blunt), "slash_armor": round(slash), "thrust_armor": round(thrust),
         "block_pct": block_chance(combo, mythic), "resistance": round(resistance(combo), 1),
         "evasion": evasion(combo), "precision": total(combo, "Precision"),
         "weapon_dps": round(weapon_dps(combo.weapon), 1), "offhand_dps": round(offhand_dps(combo), 1),
@@ -276,10 +291,13 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
 
 
 def score_all(slots: dict[str, list[dict]], mythic: bool) -> list[dict]:
-    raw = [(c, survival(c, mythic), offense(c, mythic)) for c in all_combos(slots)]
-    best_surv = max(r[1] for r in raw)
-    best_off = max(r[2] for r in raw)
-    rows = [combo_row(c, 100 * s / best_surv, 100 * o / best_off, mythic) for c, s, o in raw]
+    """Scores per soldier (base, before Troop Reduction) and for the whole unit (x troop_factor), each
+    normalised so the best combo = 100."""
+    raw = [(c, survival(c, mythic), offense(c, mythic), troop_factor(c)) for c in all_combos(slots)]
+    max_s, max_o = max(r[1] for r in raw), max(r[2] for r in raw)
+    max_su, max_ou = max(r[1] * r[3] for r in raw), max(r[2] * r[3] for r in raw)
+    rows = [combo_row(c, 100 * s * f / max_su, 100 * o * f / max_ou, mythic, 100 * s / max_s, 100 * o / max_o)
+            for c, s, o, f in raw]
     rows.sort(key=lambda r: (-r["tank_score"], -r["survival_score"], r["armor"], r["shield"], r["weapon"]))
     return [{"rank": rank, **row} for rank, row in enumerate(rows, 1)]
 

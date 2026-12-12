@@ -218,6 +218,9 @@ def render_units(units: list[dict], perks: dict[str, str]) -> str:
     for u in units:
         r = u["row"]
         reach = f' · portata {r["range_m"]} m' if r["range_m"] else ""
+        if r.get("troops") is not None:
+            lost = f' ({r["troop_reduction"]:g})' if r["troop_reduction"] else ""
+            reach += f' · {r["troops"]:g} uomini su {build_db.BASE_TROOP_SIZE}{lost}'
         cards.append(f'''<article class="unit" id="u-{e(u["id"])}">
   <header><span class="uid l{u["line"]}">{e(u["id"])}</span><div><h3>{e(u["nick"])}</h3>
   <div class="combo">{e(u["combo"])}</div></div></header>
@@ -264,7 +267,7 @@ def render_variants(variants: list[dict], perks: dict[str, str]) -> str:
     return "\n".join(f'''<article class="var"><h3>{e(v["title"])}</h3><div class="swap">{e(v["swap"])}</div>
   <div class="combo">{e(v["combo"])}</div><p>{e(v["why"])}</p>
   <div class="stats"><span>Sopravv. {pct(v["row"]["survival_score"], "surv")}</span><span>Danno {pct(v["row"]["offense_score"], "dmg")}</span></div>
-  <div class="meta">Attributi {attr_tags(v["row"]["required_attributes"])}</div>
+  <div class="meta">Attributi {attr_tags(v["row"]["required_attributes"])}<span class="muted"> · {v["row"]["troops"]:g} uomini su {build_db.BASE_TROOP_SIZE}</span></div>
   <div>{perk_tags(v["row"]["perks"].split(", "), perks)}</div></article>''' for v in variants)
 
 

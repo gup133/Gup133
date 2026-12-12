@@ -105,6 +105,10 @@
       <label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)">
         <input id="rel" type="checkbox"> Percentuali relative alle combo filtrate
       </label>
+      <label title="Soldati di un'unità senza Troop Reduction. Gli oggetti con Troop Reduction tolgono uomini: sopravvivenza e danno dell'unità scalano con gli uomini rimasti. 0 = ignora la Troop Reduction.">
+        Uomini per unità (piena) <input id="troops" type="number" min="0" max="200" step="1" value="__TROOPS__"
+          style="width:90px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
+      </label>
     </div>
   </section>
 
@@ -147,6 +151,7 @@
         <th class="num" data-k="offhand_dps" data-t="n" title="Danno al secondo stimato dell'arma nella mano sinistra (doppia arma)">DPS sinistra</th>
         <th class="num" data-k="range_m" data-t="n">Gittata (m)</th>
         <th class="num" data-k="weight" data-t="n">Peso</th>
+        <th class="num" data-k="troops" data-t="n" title="Uomini rimasti nell'unità dopo la Troop Reduction degli oggetti (tra parentesi gli uomini tolti)">Uomini</th>
         <th data-k="perks">Perk</th>
       </tr></thead>
       <tbody></tbody>
@@ -163,7 +168,9 @@
       Togakure Armor (Infiltration) non si combina con scudi o armi secondarie.</p>
     <p><b>Sopravvivenza %</b>: armatura media (75%) e del tipo più debole (25%) × 1/(1−Block/Parry) × (1+resistenza/100)
       × evasione × riduzione danni × perk, in % della combo migliore. <b>Danno %</b>: danno × attacchi/s × precisione ×
-      critico × perforazione × area/raggio di esplosione × perk, in % della combo migliore. <b>Punteggio</b> = peso scelto
+      critico × perforazione × area/raggio di esplosione × perk, in % della combo migliore. Entrambi sono moltiplicati per
+      uomini rimasti ÷ uomini dell'unità piena: gli oggetti con Troop Reduction tolgono soldati, quindi vita e danno
+      totali dell'unità (il wiki non dice quanti uomini ha un'unità: imposta il numero in alto). <b>Punteggio</b> = peso scelto
       col cursore × Sopravvivenza % + il resto × Danno %. Sono stime: i moltiplicatori dei perk sono in <code>perks.py</code>.</p>
     <p>Le armi a distanza fanno meno danni al secondo ma colpiscono da lontano (vedi Gittata): per confrontarle attiva
       <i>Percentuali relative alle combo filtrate</i> e filtra Ruolo = Distanza. <b>Doppia arma:</b> il wiki
@@ -198,6 +205,20 @@
   const attrBoxes = [...document.querySelectorAll("#attrs input")];
 
   const weight = () => Number($("w").value) / 100;
+
+  // Troop Reduction: unit scores = per-soldier scores x (soldiers left / full unit), re-normalised to best = 100.
+  function applyTroops() {
+    const n = Math.max(0, Math.round(Number($("troops").value) || 0));
+    const factor = (r) => n ? Math.max(n + r.troop_reduction, 1) / n : 1;
+    const maxS = Math.max(...rows.map((r) => r.survival_base * factor(r)));
+    const maxD = Math.max(...rows.map((r) => r.offense_base * factor(r)));
+    rows.forEach((r) => {
+      r.troops = n ? Math.max(n + r.troop_reduction, 1) : "—";
+      r.survival_score = 100 * r.survival_base * factor(r) / maxS;
+      r.offense_score = 100 * r.offense_base * factor(r) / maxD;
+      r.tank_score = 0.7 * r.survival_score + 0.3 * r.offense_score;
+    });
+  }
 
   function perkTags(r) {
     return r.perks.split(", ").filter(Boolean).map((p) => {
@@ -245,7 +266,8 @@
       <td class="num">${r.block_pct}</td><td class="num">${r.resistance}</td>
       <td class="num">${r.blunt_armor}</td><td class="num">${r.slash_armor}</td><td class="num">${r.thrust_armor}</td>
       <td class="num">${r.evasion}</td><td class="num">${r.precision}</td><td class="num">${r.weapon_dps}</td><td class="num">${r.offhand_dps || "—"}</td>
-      <td class="num">${r.range_m}</td><td class="num">${r.weight}</td><td>${perkTags(r)}</td></tr>`;
+      <td class="num">${r.range_m}</td><td class="num">${r.weight}</td>
+      <td class="num">${r.troops}${r.troop_reduction ? ` <span class="muted">(${r.troop_reduction})</span>` : ""}</td><td>${perkTags(r)}</td></tr>`;
   }
 
   function render() {
@@ -273,6 +295,7 @@
     else { sortKey = k; sortDir = (h.dataset.t === "n" && k !== "pos") ? -1 : 1; }
     render();
   }));
+  $("troops").addEventListener("input", () => { applyTroops(); renderPicks(); render(); });
   [$("q"), $("w"), $("rel"), ...attrBoxes, ...Object.values(filters)].forEach((el) => el.addEventListener("input", render));
   document.querySelectorAll(".presets button").forEach((b) => b.addEventListener("click", () => { $("w").value = b.dataset.w; render(); }));
   $("more").addEventListener("click", () => { showAll = !showAll; render(); });
@@ -288,6 +311,7 @@
     return list.sort((x, y) => rel(y) - rel(x))[0];
   }
   const isTwoHandMelee = (r) => r.hands === "2 mani" && r.role === "Mischia";
+  function renderPicks() {
   const tanks = [...rows].sort((a, b) => b.tank_score - a.tank_score);
   const picks = [
     // Each unique item exists once: Tank 2 cannot reuse a unique item of Tank 1.
@@ -303,9 +327,12 @@
     <div class="pick"><h2>${label} · ${kind === "tank" ? "70/30" : "30/70 nella categoria"}</h2>
       <div class="combo">${name(r, r.armor)}${r.hands.startsWith("1 mano +") || r.hands === "Doppia arma" ? " + " + name(r, r.shield) : ""} + ${name(r, r.weapon)}</div>
       <div class="why">Sopravvivenza ${r.survival_score.toFixed(1)}% · Danno ${r.offense_score.toFixed(1)}% ·
-        Attributi ${esc(r.required_attributes)}</div>
+        Attributi ${esc(r.required_attributes)} · Uomini ${r.troops}${r.troop_reduction ? ` (${r.troop_reduction})` : ""}</div>
       <div style="margin-top:6px">${perkTags(r)}</div></div>`).join("");
+  }
 
+  applyTroops();
+  renderPicks();
   render();
 })();
 </script>

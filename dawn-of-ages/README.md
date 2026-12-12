@@ -47,35 +47,35 @@ Filtri: oggetti (con unici / solo wiki), ruolo (mischia/distanza), mani, classe 
 Con *Percentuali relative alle combo filtrate* le % vengono ricalcolate sulle sole combo visibili: utile per
 confrontare tra loro le armi a distanza, che fanno meno danni al secondo ma colpiscono da lontano.
 
-## Top 10 Tank (70% sopravvivenza / 30% danno)
+## Top 10 Tank (70% sopravvivenza / 30% danno, unità da 20 uomini)
 
-| # | Armatura | Mano sinistra | Arma | Attributi richiesti | Sopravv. % | Danno % | Tank score |
-|---|---|---|---|---|---|---|---|
-| 1 | Gaya Armor | Tower Shield | Tizona | STR, AGI, END, DEX | 98.2 | 26.7 | 76.7 |
-| 2 | Gaya Armor | Tower Shield | Holy Lance | STR, AGI, END, INT, DEX | 100.0 | 19.9 | 76.0 |
-| 3 | Black Prince Brigandine | Tower Shield | Tizona | STR, END, INT, DEX | 92.4 | 35.5 | 75.3 |
-| 4 | Black Prince Brigandine | Tower Shield | Holy Lance | STR, END, INT, DEX | 95.1 | 26.7 | 74.6 |
-| 5 | Gaya Armor | Tower Shield | Blackbeard's Sword | STR, AGI, END, INT | 92.9 | 17.8 | 70.3 |
-| 6 | Black Prince Brigandine | Tower Shield | Blackbeard's Sword | STR, END, INT, DEX | 86.7 | 23.1 | 67.6 |
-| 7 | Black Prince Brigandine | Trident de Montserrat | Holy Lance | STR, AGI, END, INT, DEX | 56.1 | 75.9 | 62.1 |
-| 8 | Black Prince Brigandine | Trident de Montserrat | Tizona | STR, AGI, END, INT, DEX | 56.4 | 74.1 | 61.7 |
-| 9 | Gaya Armor | Tower Shield | Scimitar | STR, AGI, END | 84.6 | 5.0 | 60.7 |
-| 10 | Gaya Armor | Tower Shield | Cutlass | STR, AGI, END, INT | 82.9 | 6.0 | 59.8 |
+| # | Armatura | Mano sinistra | Arma | Attributi richiesti | Uomini | Sopravv. % | Danno % | Tank score |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Gaya Armor | Tower Shield | Tizona | STR, AGI, END, DEX | 20 | 98.2 | 29.6 | 77.6 |
+| 2 | Gaya Armor | Tower Shield | Holy Lance | STR, AGI, END, INT, DEX | 20 | 100.0 | 22.1 | 76.6 |
+| 3 | Black Prince Brigandine | Tower Shield | Tizona | STR, END, INT, DEX | 19 | 87.8 | 37.4 | 72.7 |
+| 4 | Black Prince Brigandine | Tower Shield | Holy Lance | STR, END, INT, DEX | 19 | 90.4 | 28.2 | 71.7 |
+| 5 | Gaya Armor | Tower Shield | Blackbeard's Sword | STR, AGI, END, INT | 19 | 88.2 | 18.8 | 67.4 |
+| 6 | Black Prince Brigandine | Tower Shield | Blackbeard's Sword | STR, END, INT, DEX | 18 | 78.0 | 23.1 | 61.6 |
+| 7 | Gaya Armor | Tower Shield | Seax | STR, AGI, END, INT | 20 | 77.8 | 5.6 | 56.1 |
+| 8 | Gaya Armor | Tower Shield | Shepherds Axe | STR, AGI, END | 20 | 77.8 | 5.7 | 56.1 |
+| 9 | Gaya Armor | Tower Shield | Club | STR, AGI, END | 20 | 77.8 | 5.1 | 56.0 |
+| 10 | Gaya Armor | Tower Shield | Arming Sword | STR, AGI, END, DEX | 20 | 77.8 | 4.8 | 55.9 |
 
 Con un solo esemplare per unico, i due tank migliori sono **Gaya Armor + Tower Shield + Tizona** (#1) e
-**Black Prince Brigandine + Trident de Montserrat + Holy Lance** (#7).
+**Black Prince Brigandine + Trident de Montserrat + Holy Lance** (#15).
 
 ### Solo oggetti del wiki (Mythic)
 
-| # | Armatura | Mano sinistra | Arma | Attributi richiesti | Sopravv. % | Danno % | Tank score |
-|---|---|---|---|---|---|---|---|
-| 983 | Plate Armor | Pavise Shield | Cutlass | STR, AGI, END, INT | 22.3 | 5.2 | 17.1 |
-| 1047 | Plate Armor | Pavise Shield | Scimitar | STR, AGI, END | 21.9 | 4.3 | 16.6 |
-| 1109 | Plate Armor | Pavise Shield | Morning Star | STR, END | 20.5 | 6.0 | 16.1 |
-| 1183 | Plate Armor | Pavise Shield | Mace | STR, END | 20.1 | 4.8 | 15.5 |
-| 1184 | Plate Armor | Pavise Shield | War Axe | STR, AGI, END | 20.1 | 4.9 | 15.5 |
+| # | Armatura | Mano sinistra | Arma | Attributi richiesti | Uomini | Sopravv. % | Danno % | Tank score |
+|---|---|---|---|---|---|---|---|---|
+| 1325 | Plate Armor | Pavise Shield | Seax | STR, AGI, END, INT | 17 | 17.1 | 4.1 | 13.2 |
+| 1326 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 17 | 17.1 | 4.2 | 13.2 |
+| 1346 | Plate Armor | Pavise Shield | Club | STR, END | 17 | 17.1 | 3.8 | 13.1 |
+| 1361 | Plate Armor | Pavise Shield | Arming Sword | STR, END, DEX | 17 | 17.1 | 3.5 | 13.0 |
+| 1362 | Plate Armor | Pavise Shield | Horseman's Pick | STR, AGI, END | 17 | 17.1 | 3.4 | 13.0 |
 
-Build solo **STR/END**: Plate Armor + Pavise Shield + **Morning Star** (#1109).
+Build solo **STR/END**: Plate Armor + Pavise Shield + **Club** (#1346).
 
 ## File
 
@@ -107,6 +107,12 @@ Il gioco non pubblica le formule di danno: i punteggi sono un modello ragionato,
   - Critico = 1 + 0.5·probabilità/100 × (1 + danno critico/100)
   - I perk che cambiano una statistica (Guarded, Fortified, Resistant +28%; Swift, Lucky Strike, Devastating, Steady
     Aim, Iron Fortress, Durable) sono applicati alla statistica; gli altri sono moltiplicatori in `perks.py`.
+- **Uomini (Troop Reduction)**: molti oggetti tolgono soldati all'unità (es. Pavise −2, Holy Grenade −7). Sopravvivenza
+  e danno sono calcolati per soldato e poi moltiplicati per uomini rimasti ÷ uomini dell'unità piena, perché vita e
+  danno totali dell'unità scalano con gli uomini. Il wiki non dice quanti uomini ha un'unità: si usa 20
+  (`BASE_TROOP_SIZE` in `build_db.py`); nella pagina HTML il numero si cambia nella casella *Uomini per unità*
+  (0 = ignora la Troop Reduction). Colonne del database: `troop_reduction`, `troops`, e `survival_base`/`offense_base`
+  (punteggi per soldato, prima della riduzione).
 - **Doppia arma**: secondo il wiki nella mano sinistra vanno solo Stiletto, Parrying Dagger e Javelin. Il loro danno è
   stimato (colonna `offhand_dps`): i pugnali colpiscono a metà del ritmo dell'arma principale (il wiki non ne dà la
   velocità d'attacco), i 3 lanci del Javelin sono distribuiti su un minuto di battaglia (costanti in `build_db.py`).

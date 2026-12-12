@@ -141,3 +141,16 @@ def test_formation_units_exist_in_database():
     data = build_formation.resolve(SLOTS)
     assert len(data["units"]) == 11 and len(data["variants"]) == 5
     assert "__" not in build_formation.render(data).split("<main>")[1]
+
+
+def test_troop_reduction_scales_unit_scores():
+    pavise = combo("Plate Armor", "Pavise Shield", "Morning Star")   # -1 -2 -2 soldiers
+    assert b.troop_reduction(pavise) == -5
+    assert b.troop_factor(pavise, base_size=20) == 15 / 20
+    assert b.troop_factor(pavise, base_size=3) == 1 / 3                 # at least one soldier left
+    rows = {(r["armor"], r["shield"], r["weapon"]): r for r in b.score_all(SLOTS, mythic=True)}
+    full = rows[("Gaya Armor", "Tower Shield", "Tizona")]
+    assert full["troop_reduction"] == 0 and full["troops"] == b.BASE_TROOP_SIZE
+    row = rows[("Plate Armor", "Pavise Shield", "Morning Star")]
+    assert row["troops"] == b.BASE_TROOP_SIZE - 5
+    assert row["survival_score"] < row["survival_base"]
