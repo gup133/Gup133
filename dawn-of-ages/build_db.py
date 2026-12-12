@@ -52,14 +52,14 @@ AREA_DR_VALUE = 0.15             # 1% area damage reduction ~ 0.15% survival
 # unit size: change it here (or with the "Uomini per unità" box in the HTML page).
 BASE_TROOP_SIZE = 20
 
-# Corrections from the player where the wiki is incomplete. The wiki lists no Mythic perk for the Morning Star
-# ("/"), but in game its Mythic perk stops the item from taking soldiers out of the unit (name not known yet).
+# Corrections from the player's in-game screenshots where the wiki is incomplete or outdated.
+# The wiki lists no Mythic perk for the Morning Star ("/"); in game it is "Enormous".
 MYTHIC_FIXES = {
-    "Morning Star": {"mythic_perk": "Nessuna perdita di uomini",
-                     "mythic_perk_description": "Perk Mythic segnalato dal giocatore (manca sul wiki): la Morning "
-                                                "Star Mythic non toglie uomini all'unità (Troop Reduction 0 invece "
-                                                "di -2). Nome ufficiale del perk da confermare.",
-                     "mythic_no_troop_reduction": True},
+    "Morning Star": {"mythic_perk": "Enormous",
+                     "mythic_perk_description": "Troop Size will not be reduced by armor or shield.",
+                     "perk_description": "A critical hit has a 75% chance to stun the target. This also reduces "
+                                         "Evasion, Parry chance and Block chance by -70%. (3s, cooldown 5s)",
+                     "mythic_keeps_armor_shield_troops": True},
 }
 # Dual wield: the wiki gives no attack speed for off-hand daggers, nor how often thrown javelins are used.
 OFFHAND_ATTACK_SHARE = 0.5       # off-hand dagger strikes at half the main weapon's attack rate
@@ -219,9 +219,11 @@ def survival(combo: Combo, mythic: bool) -> float:
 
 
 def troop_reduction(combo: Combo, mythic: bool = True) -> float:
-    """Soldiers taken out by the items (negative). Mythic items whose perk prevents it count 0."""
+    """Soldiers taken out by the items (negative). With a Mythic "Enormous" item (Morning Star) the armor
+    and the shield take no soldiers; the weapon's own reduction still counts."""
+    protected = mythic and any(i.get("mythic_keeps_armor_shield_troops") for i in combo.items)
     return sum(stat(i, "Troop Reduction") for i in combo.items
-               if not (mythic and i.get("mythic_no_troop_reduction")))
+               if not (protected and (i is combo.armor or i["slot"] == "shield")))
 
 
 def troop_factor(combo: Combo, base_size: int = BASE_TROOP_SIZE, mythic: bool = True) -> float:

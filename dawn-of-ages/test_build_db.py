@@ -156,8 +156,10 @@ def test_troop_reduction_scales_unit_scores():
     assert row["survival_score"] < row["survival_base"]
 
 
-def test_mythic_morning_star_takes_no_soldiers():
-    c = combo("Plate Armor", "Pavise Shield", "Morning Star")   # -1 -2, Morning Star -2 cancelled when Mythic
+def test_mythic_morning_star_enormous_keeps_armor_and_shield_soldiers():
+    c = combo("Plate Armor", "Pavise Shield", "Morning Star")   # -1 armor, -2 shield, -2 weapon
     assert b.troop_reduction(c, mythic=False) == -5
-    assert b.troop_reduction(c, mythic=True) == -3
-    assert "Nessuna perdita di uomini" in b.perks(c, mythic=True)
+    assert b.troop_reduction(c, mythic=True) == -2               # Enormous: armor and shield take no soldiers
+    dual = combo("Plate Armor", "Stiletto", "Morning Star")       # off-hand weapon still counts
+    assert b.troop_reduction(dual, mythic=True) == -2 + by_name("offhand", "Stiletto")["stats"]["Troop Reduction"]
+    assert "Enormous" in b.perks(c, mythic=True)
