@@ -51,6 +51,16 @@ AREA_DR_VALUE = 0.15             # 1% area damage reduction ~ 0.15% survival
 # total damage, so both scores are multiplied by (soldiers left / full unit). The wiki does not give the full
 # unit size: change it here (or with the "Uomini per unità" box in the HTML page).
 BASE_TROOP_SIZE = 20
+
+# Corrections from the player where the wiki is incomplete. The wiki lists no Mythic perk for the Morning Star
+# ("/"), but in game its Mythic perk stops the item from taking soldiers out of the unit (name not known yet).
+MYTHIC_FIXES = {
+    "Morning Star": {"mythic_perk": "Nessuna perdita di uomini",
+                     "mythic_perk_description": "Perk Mythic segnalato dal giocatore (manca sul wiki): la Morning "
+                                                "Star Mythic non toglie uomini all'unità (Troop Reduction 0 invece "
+                                                "di -2). Nome ufficiale del perk da confermare.",
+                     "mythic_no_troop_reduction": True},
+}
 # Dual wield: the wiki gives no attack speed for off-hand daggers, nor how often thrown javelins are used.
 OFFHAND_ATTACK_SHARE = 0.5       # off-hand dagger strikes at half the main weapon's attack rate
 THROW_WINDOW_S = 60              # javelin ammo is spread over one minute of battle
@@ -81,6 +91,8 @@ def load_items(path: Path = HERE / "items.json",
         items = items + json.loads(unique_path.read_text(encoding="utf-8"))["items"]
     slots: dict[str, list[dict]] = {"armor": [], "shield": [], "offhand": [], "weapon": [], "weapon2h": [],
                                      "support": []}
+    items = [{**item, **MYTHIC_FIXES[item["name"]]} if item["name"] in MYTHIC_FIXES and not item["mythic_perk"]
+             else item for item in items]
     for item in items:
         if item["slot"] not in slots:
             raise ValueError(f"{item['name']}: unknown slot {item['slot']!r}")
@@ -206,13 +218,15 @@ def survival(combo: Combo, mythic: bool) -> float:
     return value
 
 
-def troop_reduction(combo: Combo) -> float:
-    return total(combo, "Troop Reduction")
+def troop_reduction(combo: Combo, mythic: bool = True) -> float:
+    """Soldiers taken out by the items (negative). Mythic items whose perk prevents it count 0."""
+    return sum(stat(i, "Troop Reduction") for i in combo.items
+               if not (mythic and i.get("mythic_no_troop_reduction")))
 
 
-def troop_factor(combo: Combo, base_size: int = BASE_TROOP_SIZE) -> float:
+def troop_factor(combo: Combo, base_size: int = BASE_TROOP_SIZE, mythic: bool = True) -> float:
     """Share of the unit left after the items' Troop Reduction (at least one soldier)."""
-    return max(base_size + troop_reduction(combo), 1) / base_size
+    return max(base_size + troop_reduction(combo, mythic), 1) / base_size
 
 
 def weapon_dps(weapon: dict) -> float:
@@ -277,7 +291,7 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool, surv_base
         "tank_score": round(TANK_WEIGHTS[0] * surv_n + TANK_WEIGHTS[1] * off_n, 1),
         "dps_score": round(DPS_WEIGHTS[0] * surv_n + DPS_WEIGHTS[1] * off_n, 1),
         "survival_score": round(surv_n, 1), "offense_score": round(off_n, 1),
-        "troop_reduction": troop_reduction(combo), "troops": BASE_TROOP_SIZE + troop_reduction(combo),
+        "troop_reduction": troop_reduction(combo, mythic), "troops": BASE_TROOP_SIZE + troop_reduction(combo, mythic),
         "survival_base": round(surv_base, 3), "offense_base": round(off_base, 3),
         "blunt_armor": round(blunt), "slash_armor": round(slash), "thrust_armor": round(thrust),
         "block_pct": block_chance(combo, mythic), "resistance": round(resistance(combo), 1),
@@ -293,7 +307,7 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool, surv_base
 def score_all(slots: dict[str, list[dict]], mythic: bool) -> list[dict]:
     """Scores per soldier (base, before Troop Reduction) and for the whole unit (x troop_factor), each
     normalised so the best combo = 100."""
-    raw = [(c, survival(c, mythic), offense(c, mythic), troop_factor(c)) for c in all_combos(slots)]
+    raw = [(c, survival(c, mythic), offense(c, mythic), troop_factor(c, mythic=mythic)) for c in all_combos(slots)]
     max_s, max_o = max(r[1] for r in raw), max(r[2] for r in raw)
     max_su, max_ou = max(r[1] * r[3] for r in raw), max(r[2] * r[3] for r in raw)
     rows = [combo_row(c, 100 * s * f / max_su, 100 * o * f / max_ou, mythic, 100 * s / max_s, 100 * o / max_o)

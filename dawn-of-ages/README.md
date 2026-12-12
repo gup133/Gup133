@@ -57,25 +57,25 @@ confrontare tra loro le armi a distanza, che fanno meno danni al secondo ma colp
 | 4 | Black Prince Brigandine | Tower Shield | Holy Lance | STR, END, INT, DEX | 19 | 90.4 | 28.2 | 71.7 |
 | 5 | Gaya Armor | Tower Shield | Blackbeard's Sword | STR, AGI, END, INT | 19 | 88.2 | 18.8 | 67.4 |
 | 6 | Black Prince Brigandine | Tower Shield | Blackbeard's Sword | STR, END, INT, DEX | 18 | 78.0 | 23.1 | 61.6 |
-| 7 | Gaya Armor | Tower Shield | Seax | STR, AGI, END, INT | 20 | 77.8 | 5.6 | 56.1 |
-| 8 | Gaya Armor | Tower Shield | Shepherds Axe | STR, AGI, END | 20 | 77.8 | 5.7 | 56.1 |
-| 9 | Gaya Armor | Tower Shield | Club | STR, AGI, END | 20 | 77.8 | 5.1 | 56.0 |
-| 10 | Gaya Armor | Tower Shield | Arming Sword | STR, AGI, END, DEX | 20 | 77.8 | 4.8 | 55.9 |
+| 7 | Gaya Armor | Tower Shield | Morning Star | STR, AGI, END | 20 | 78.6 | 7.7 | 57.3 |
+| 8 | Gaya Armor | Tower Shield | Seax | STR, AGI, END, INT | 20 | 77.8 | 5.6 | 56.1 |
+| 9 | Gaya Armor | Tower Shield | Shepherds Axe | STR, AGI, END | 20 | 77.8 | 5.7 | 56.1 |
+| 10 | Gaya Armor | Tower Shield | Club | STR, AGI, END | 20 | 77.8 | 5.1 | 56.0 |
 
 Con un solo esemplare per unico, i due tank migliori sono **Gaya Armor + Tower Shield + Tizona** (#1) e
-**Black Prince Brigandine + Trident de Montserrat + Holy Lance** (#15).
+**Black Prince Brigandine + Trident de Montserrat + Holy Lance** (#16).
 
 ### Solo oggetti del wiki (Mythic)
 
 | # | Armatura | Mano sinistra | Arma | Attributi richiesti | Uomini | Sopravv. % | Danno % | Tank score |
 |---|---|---|---|---|---|---|---|---|
-| 1325 | Plate Armor | Pavise Shield | Seax | STR, AGI, END, INT | 17 | 17.1 | 4.1 | 13.2 |
-| 1326 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 17 | 17.1 | 4.2 | 13.2 |
-| 1346 | Plate Armor | Pavise Shield | Club | STR, END | 17 | 17.1 | 3.8 | 13.1 |
-| 1361 | Plate Armor | Pavise Shield | Arming Sword | STR, END, DEX | 17 | 17.1 | 3.5 | 13.0 |
-| 1362 | Plate Armor | Pavise Shield | Horseman's Pick | STR, AGI, END | 17 | 17.1 | 3.4 | 13.0 |
+| 1241 | Plate Armor | Pavise Shield | Morning Star | STR, END | 17 | 17.4 | 5.7 | 13.9 |
+| 1330 | Plate Armor | Pavise Shield | Seax | STR, AGI, END, INT | 17 | 17.1 | 4.1 | 13.2 |
+| 1331 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 17 | 17.1 | 4.2 | 13.2 |
+| 1353 | Plate Armor | Pavise Shield | Club | STR, END | 17 | 17.1 | 3.8 | 13.1 |
+| 1370 | Plate Armor | Pavise Shield | Arming Sword | STR, END, DEX | 17 | 17.1 | 3.5 | 13.0 |
 
-Build solo **STR/END**: Plate Armor + Pavise Shield + **Club** (#1346).
+Build solo **STR/END**: Plate Armor + Pavise Shield + **Morning Star** (#1241).
 
 ## File
 
@@ -113,6 +113,9 @@ Il gioco non pubblica le formule di danno: i punteggi sono un modello ragionato,
   (`BASE_TROOP_SIZE` in `build_db.py`); nella pagina HTML il numero si cambia nella casella *Uomini per unità*
   (0 = ignora la Troop Reduction). Colonne del database: `troop_reduction`, `troops`, e `survival_base`/`offense_base`
   (punteggi per soldato, prima della riduzione).
+- **Correzioni del giocatore** (`MYTHIC_FIXES` in `build_db.py`): il wiki non riporta il perk Mythic della Morning Star,
+  ma nel gioco la Morning Star Mythic non toglie uomini all'unità (Troop Reduction 0 invece di −2). Nome del perk da
+  confermare.
 - **Doppia arma**: secondo il wiki nella mano sinistra vanno solo Stiletto, Parrying Dagger e Javelin. Il loro danno è
   stimato (colonna `offhand_dps`): i pugnali colpiscono a metà del ritmo dell'arma principale (il wiki non ne dà la
   velocità d'attacco), i 3 lanci del Javelin sono distribuiti su un minuto di battaglia (costanti in `build_db.py`).

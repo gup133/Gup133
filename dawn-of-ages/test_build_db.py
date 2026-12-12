@@ -144,13 +144,20 @@ def test_formation_units_exist_in_database():
 
 
 def test_troop_reduction_scales_unit_scores():
-    pavise = combo("Plate Armor", "Pavise Shield", "Morning Star")   # -1 -2 -2 soldiers
-    assert b.troop_reduction(pavise) == -5
-    assert b.troop_factor(pavise, base_size=20) == 15 / 20
+    pavise = combo("Plate Armor", "Pavise Shield", "Mace")   # -1 -2 -1 soldiers
+    assert b.troop_reduction(pavise) == -4
+    assert b.troop_factor(pavise, base_size=20) == 16 / 20
     assert b.troop_factor(pavise, base_size=3) == 1 / 3                 # at least one soldier left
     rows = {(r["armor"], r["shield"], r["weapon"]): r for r in b.score_all(SLOTS, mythic=True)}
     full = rows[("Gaya Armor", "Tower Shield", "Tizona")]
     assert full["troop_reduction"] == 0 and full["troops"] == b.BASE_TROOP_SIZE
-    row = rows[("Plate Armor", "Pavise Shield", "Morning Star")]
-    assert row["troops"] == b.BASE_TROOP_SIZE - 5
+    row = rows[("Plate Armor", "Pavise Shield", "Mace")]
+    assert row["troops"] == b.BASE_TROOP_SIZE - 4
     assert row["survival_score"] < row["survival_base"]
+
+
+def test_mythic_morning_star_takes_no_soldiers():
+    c = combo("Plate Armor", "Pavise Shield", "Morning Star")   # -1 -2, Morning Star -2 cancelled when Mythic
+    assert b.troop_reduction(c, mythic=False) == -5
+    assert b.troop_reduction(c, mythic=True) == -3
+    assert "Nessuna perdita di uomini" in b.perks(c, mythic=True)
