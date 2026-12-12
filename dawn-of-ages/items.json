@@ -1,0 +1,814 @@
+{
+  "source": "https://dawn-of-ages.fandom.com/wiki/Item_List",
+  "note": "All stats are taken from the Epoch screen using Legendary items at level 5.9.",
+  "retrieved": "2026-12-12",
+  "items": [
+    {
+      "slot": "weapon",
+      "name": "Seax",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "INT"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 538,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 43,
+        "Range(M)": 0.8,
+        "Area Chance(%)": 0,
+        "Precision": 0,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 2,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Carolingian Sword",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 456,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 37,
+        "Range(M)": 1.3,
+        "Area Chance(%)": 0,
+        "Precision": 12,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 7,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Arming Sword",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "DEX"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 474,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 38,
+        "Range(M)": 1.4,
+        "Area Chance(%)": 0,
+        "Precision": 20,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 8,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Falchion",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 617,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 35,
+        "Range(M)": 1.5,
+        "Area Chance(%)": 0,
+        "Precision": -2,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 9,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Scimitar",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Sword Dance",
+      "perk_description": "Each hit increases attack speed by 5% for 6 seconds. Stackable.",
+      "mythic_perk": "Reckless Swing",
+      "mythic_perk_description": "A crit increases area chance by 100% and range by 25% for 1 attack. 5s cooldown.",
+      "stats": {
+        "Damage": 588,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 38,
+        "Range(M)": 1.4,
+        "Area Chance(%)": 0,
+        "Precision": -4,
+        "Evasion": 16,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": -2,
+        "Weight": 7,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Messer",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "INT"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 724,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 25,
+        "Range(M)": 1.3,
+        "Area Chance(%)": 0,
+        "Precision": 25,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 10,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 8,
+        "Evolution": 10
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Cutlass",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "INT"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 489,
+        "Charge DMG(%)": 20,
+        "Attack per Minute": 50,
+        "Range(M)": 1.2,
+        "Area Chance(%)": 10,
+        "Precision": 14,
+        "Evasion": 0,
+        "Crit DMG(%)": 5,
+        "Crit Chance": 0,
+        "Resistance": 12,
+        "Troop Reduction": -2,
+        "Weight": 8,
+        "Evolution": 10
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Club",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": "Bong Bong",
+      "mythic_perk_description": "After each critical hit, your next attack has 90% increased speed.",
+      "stats": {
+        "Damage": 421,
+        "Attack per Minute": 42,
+        "Range(M)": 0.9,
+        "Precision": 24,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 4,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "War Hammer",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "Viking Age",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 463,
+        "Attack per Minute": 36,
+        "Range(M)": 1.2,
+        "Precision": 24,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 6,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Mace",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "Viking Age",
+      "required_attributes": [
+        "STR"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": "Paralyze",
+      "mythic_perk_description": "After a critical hit the attack speed, move speed and evasion is reduced by -25% for 8 seconds. 8s cooldown.",
+      "stats": {
+        "Damage": 587,
+        "Attack per Minute": 36,
+        "Range(M)": 1.1,
+        "Precision": 24,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 8,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Pernach",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Anti Shield",
+      "perk_description": "Increased damage by +20% against enemies with shields.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 535,
+        "Attack per Minute": 33,
+        "Range(M)": 1.3,
+        "Precision": 24,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 14,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Morning Star",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 685,
+        "Attack per Minute": 40,
+        "Range(M)": 1.1,
+        "Precision": 26,
+        "Crit Chance": 2,
+        "Resistance": 2,
+        "Troop Reduction": -2,
+        "Weight": 9,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Horseman's Pick",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 412,
+        "Attack per Minute": 40,
+        "Range(M)": 1.4,
+        "Precision": 25,
+        "Crit Chance": 0,
+        "Resistance": 0,
+        "Troop Reduction": 0,
+        "Weight": 5,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Shepherds Axe",
+      "category": "Axe",
+      "type": "Slash",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 579,
+        "Armor Piercing(%)": 0,
+        "Attack per Minute": 37,
+        "Range(M)": 1.2,
+        "Precision": 19,
+        "Troop Reduction": 0,
+        "Weight": 5,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "War Axe",
+      "category": "Axe",
+      "type": "Slash",
+      "epoch": "Viking Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 627,
+        "Armor Piercing(%)": 0,
+        "Attack per Minute": 38,
+        "Range(M)": 1.3,
+        "Precision": 18,
+        "Troop Reduction": -1,
+        "Weight": 6,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Doloire",
+      "category": "Axe",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 516,
+        "Armor Piercing(%)": 4,
+        "Attack per Minute": 39,
+        "Range(M)": 1.5,
+        "Precision": 18,
+        "Troop Reduction": -1,
+        "Weight": 5,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "weapon",
+      "name": "Battle Spear",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "AGI",
+        "DEX"
+      ],
+      "perk": "Dash",
+      "perk_description": "Charge Damage increased by 100% when attacking right after moving.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 441,
+        "Charge DMG(%)": 25,
+        "Attack per Minute": 42,
+        "Range(M)": 2.3,
+        "Precision": 8,
+        "Troop Reduction": 0,
+        "Weight": 5,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Round Shield",
+      "category": "Shield",
+      "type": "Light",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Counter Attack",
+      "perk_description": "Has 25% chance to increase the damage by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Blunt Armor": 199,
+        "Slash Armor": 83,
+        "Thrust Armor": 146,
+        "Block Chance(%)": 18,
+        "Precision": 0,
+        "Evasion": -2,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 4,
+        "Troop Reduction": -1,
+        "Weight": 8,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Buckler Shield",
+      "category": "Shield",
+      "type": "Light",
+      "epoch": "HMA",
+      "required_attributes": [
+        "AGI",
+        "DEX",
+        "END"
+      ],
+      "perk": "Tanky",
+      "perk_description": "Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": "Shield Rush",
+      "mythic_perk_description": "Movement speed increased by 25% and charge damage by +30%.",
+      "stats": {
+        "Blunt Armor": 228,
+        "Slash Armor": 97,
+        "Thrust Armor": 121,
+        "Block Chance(%)": 15,
+        "Precision": 1,
+        "Evasion": -1,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Resistance": 1,
+        "Troop Reduction": -1,
+        "Weight": 6,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Lantern Shield",
+      "category": "Shield",
+      "type": "Light",
+      "epoch": "LMA",
+      "required_attributes": [
+        "INT",
+        "DEX",
+        "END"
+      ],
+      "perk": "Lantern Flare",
+      "perk_description": "The enemy targeted by the lantern shield wielder has -40% less precision.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Blunt Armor": 164,
+        "Slash Armor": 121,
+        "Thrust Armor": 140,
+        "Block Chance(%)": 15,
+        "Precision": 1,
+        "Evasion": -2,
+        "Crit DMG(%)": 25,
+        "Crit Chance": 8,
+        "Resistance": 1,
+        "Troop Reduction": -1,
+        "Weight": 6,
+        "Evolution": 5
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Double Arc Shield",
+      "category": "Shield",
+      "type": "Medium",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Deflect",
+      "perk_description": "A successfully blocked melee attack returns 50% damage back to the attacker. That damage will be reduced by the attacker's armor.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Blunt Armor": 127,
+        "Slash Armor": 209,
+        "Thrust Armor": 91,
+        "Block Chance(%)": 15,
+        "Evasion": -4,
+        "Resistance": 4,
+        "Troop Reduction": -1,
+        "Weight": 20,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Heater Shield",
+      "category": "Shield",
+      "type": "Medium",
+      "epoch": "Viking Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Counter Attack",
+      "perk_description": "Has 25% chance to increase the damage by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Blunt Armor": 127,
+        "Slash Armor": 209,
+        "Thrust Armor": 91,
+        "Block Chance(%)": 15,
+        "Evasion": -1,
+        "Resistance": 2,
+        "Troop Reduction": -1,
+        "Weight": 10,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Bouche Shield",
+      "category": "Shield",
+      "type": "Medium",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Notch",
+      "perk_description": "Precision increased by 20% and resistance increased by 20%, when wielding a melee thrust weapon.",
+      "mythic_perk": "Missile Cover",
+      "mythic_perk_description": "Has +30% Block Chance against projectiles.",
+      "stats": {
+        "Blunt Armor": 106,
+        "Slash Armor": 232,
+        "Thrust Armor": 84,
+        "Block Chance(%)": 15,
+        "Evasion": -4,
+        "Resistance": 6,
+        "Troop Reduction": -1,
+        "Weight": 12,
+        "Evolution": 10
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Oval Shield",
+      "category": "Shield",
+      "type": "Heavy",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Tanky",
+      "perk_description": "Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": "Slow but Steady",
+      "mythic_perk_description": "Reduces movement speed by -20% and increases the Resistance by +150% for the first 22s of the battle.",
+      "stats": {
+        "Blunt Armor": 91,
+        "Slash Armor": 163,
+        "Thrust Armor": 189,
+        "Armor Piercing Reduction(%)": 0,
+        "Block Chance(%)": 19,
+        "Precision": -3,
+        "Evasion": -8,
+        "Resistance": 8,
+        "Troop Reduction": -1,
+        "Weight": 19,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Kite Shield",
+      "category": "Shield",
+      "type": "Heavy",
+      "epoch": "Viking Age",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Tanky",
+      "perk_description": "Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Blunt Armor": 127,
+        "Slash Armor": 151,
+        "Thrust Armor": 235,
+        "Armor Piercing Reduction(%)": 0,
+        "Block Chance(%)": 24,
+        "Precision": -2,
+        "Evasion": -5,
+        "Resistance": 6,
+        "Troop Reduction": -2,
+        "Weight": 17,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "shield",
+      "name": "Pavise Shield",
+      "category": "Shield",
+      "type": "Heavy",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Tanky",
+      "perk_description": "Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.",
+      "mythic_perk": "Bulwark",
+      "mythic_perk_description": "Block chance +25%.",
+      "stats": {
+        "Blunt Armor": 75,
+        "Slash Armor": 109,
+        "Thrust Armor": 326,
+        "Armor Piercing Reduction(%)": 10,
+        "Block Chance(%)": 15,
+        "Precision": -2,
+        "Evasion": -12,
+        "Resistance": 10,
+        "Troop Reduction": -2,
+        "Weight": 36,
+        "Evolution": 9
+      }
+    },
+    {
+      "slot": "armor",
+      "name": "Lamellar Armor",
+      "category": "Armor",
+      "type": "Heavy",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Heavy",
+      "perk_description": "Resistance increased by 30%, but Attack Speed reduced by -10%.",
+      "mythic_perk": "Recovery",
+      "mythic_perk_description": "Heal received increased by 40%.",
+      "stats": {
+        "Blunt Armor": 224,
+        "Slash Armor": 299,
+        "Thrust Armor": 411,
+        "Precision": -2,
+        "Evasion": -8,
+        "Resistance": 10,
+        "Troop Reduction": 0,
+        "Weight": 25,
+        "Evolution": 10
+      }
+    },
+    {
+      "slot": "armor",
+      "name": "Almain Rivet",
+      "category": "Armor",
+      "type": "Heavy",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Heavy",
+      "perk_description": "Resistance increased by 30%, but Attack Speed reduced by -10%.",
+      "mythic_perk": "Rainproof",
+      "mythic_perk_description": "30% Damage reduction against ranged attacks.",
+      "stats": {
+        "Blunt Armor": 249,
+        "Slash Armor": 373,
+        "Thrust Armor": 548,
+        "Precision": -5,
+        "Evasion": -10,
+        "Resistance": 14,
+        "Troop Reduction": -1,
+        "Weight": 30,
+        "Evolution": 10
+      }
+    },
+    {
+      "slot": "armor",
+      "name": "Plate Armor",
+      "category": "Armor",
+      "type": "Heavy",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Heavy",
+      "perk_description": "Resistance increased by 30%, but Attack Speed reduced by -10%.",
+      "mythic_perk": "Blood Armor",
+      "mythic_perk_description": "Reduces damage by +20% for 15s after killing an enemy. Twice Stackable.",
+      "stats": {
+        "Blunt Armor": 321,
+        "Slash Armor": 434,
+        "Thrust Armor": 539,
+        "Precision": -5,
+        "Evasion": -13,
+        "Resistance": 24,
+        "Troop Reduction": -1,
+        "Weight": 45,
+        "Evolution": 10
+      }
+    }
+  ]
+}
