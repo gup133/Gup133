@@ -2,6 +2,8 @@
 
 Combos: armor (light, medium, heavy) + left hand (shield, or off-hand weapon = dual wield) + one-hand weapon,
         and armor + two-hand weapon (melee, bows, crossbows, firearms, grenades), left hand empty.
+Items: wiki items (items.json, Legendary stats) + unique items read from the user's screenshots
+       (unique_items.json). A unique item always has its rolled perk, base perk and unique perk active.
 
 Usage:  python3 build_db.py
   -> writes tank_combos.sqlite, tank_combos_legendary.csv, tank_combos_mythic.csv
@@ -37,10 +39,14 @@ AP_REDUCTION_FACTOR = 0.5        # 1% armor piercing reduction ~ 0.5% survival
 HEAVY_RESISTANCE = 1.30          # "Heavy" perk: +30% resistance
 HEAVY_ATTACK_SPEED = 0.90        # "Heavy" perk: -10% attack speed
 NOTCH_BONUS = 1.20               # Bouche "Notch": +20% precision & resistance with thrust weapon
-CRIT_VALUE = 0.5                 # 1% crit ~ 0.5% damage
+PRECISION_VALUE = 0.5            # 1 precision ~ 0.5% damage (unique items reach 200+ precision)
+CRIT_VALUE = 0.5                 # 1% crit ~ 0.5% damage, x (1 + crit damage %)
 ARMOR_PIERCING_VALUE = 0.5       # 1% armor piercing ~ 0.5% damage
 AREA_CHANCE_VALUE = 0.5          # 1% area chance ~ 0.5% damage
 DAMAGE_RADIUS_VALUE = 0.25       # each metre of blast radius ~ +25% damage (more targets hit)
+BLOCK_IGNORE_VALUE = 0.25        # 1% block ignore ~ 0.25% damage
+CRIT_DR_VALUE = 0.25             # 1% crit damage reduction ~ 0.25% survival
+AREA_DR_VALUE = 0.15             # 1% area damage reduction ~ 0.15% survival
 # Dual wield: the wiki gives no attack speed for off-hand daggers, nor how often thrown javelins are used.
 OFFHAND_ATTACK_SHARE = 0.5       # off-hand dagger strikes at half the main weapon's attack rate
 THROW_WINDOW_S = 60              # javelin ammo is spread over one minute of battle
@@ -48,6 +54,9 @@ THROW_WINDOW_S = 60              # javelin ammo is spread over one minute of bat
 # Two-hand weapons leave the left hand empty.
 EMPTY_HAND = {"name": "— (due mani)", "slot": "none", "type": "Nessuno", "subtype": "Nessuno",
               "required_attributes": [], "perk": None, "mythic_perk": None, "stats": {}}
+# One-hand weapon with nothing in the left hand: only for armors that forbid shields/off-hands (Infiltration).
+FREE_HAND = {**EMPTY_HAND, "name": "— (mano libera)"}
+NO_LEFT_HAND_PERKS = {"Infiltration"}
 
 
 @dataclass(frozen=True)
@@ -61,11 +70,16 @@ class Combo:
         return (self.armor, self.left, self.weapon)
 
 
-def load_items(path: Path = HERE / "items.json") -> dict[str, list[dict]]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+def load_items(path: Path = HERE / "items.json",
+               unique_path: Path | None = HERE / "unique_items.json") -> dict[str, list[dict]]:
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    if unique_path is not None and unique_path.exists():
+        items = items + json.loads(unique_path.read_text(encoding="utf-8"))["items"]
     slots: dict[str, list[dict]] = {"armor": [], "shield": [], "offhand": [], "weapon": [], "weapon2h": [],
                                      "support": []}
-    for item in data["items"]:
+    for item in items:
+        if item["slot"] not in slots:
+            raise ValueError(f"{item['name']}: unknown slot {item['slot']!r}")
         slots[item["slot"]].append(item)
     missing = [k for k, v in slots.items() if not v]
     if missing:
@@ -73,11 +87,22 @@ def load_items(path: Path = HERE / "items.json") -> dict[str, list[dict]]:
     return slots
 
 
+def forbids_left_hand(armor: dict) -> bool:
+    return armor["mythic_perk"] in NO_LEFT_HAND_PERKS
+
+
 def all_combos(slots: dict[str, list[dict]]) -> list[Combo]:
     left_hands = slots["shield"] + slots["offhand"]
-    combos = [Combo(*c) for c in itertools.product(slots["armor"], left_hands, slots["weapon"])]
-    combos += [Combo(a, EMPTY_HAND, w) for a, w in itertools.product(slots["armor"], slots["weapon2h"])]
+    combos = []
+    for armor in slots["armor"]:
+        lefts = [FREE_HAND] if forbids_left_hand(armor) else left_hands
+        combos += [Combo(armor, left, w) for left, w in itertools.product(lefts, slots["weapon"])]
+        combos += [Combo(armor, EMPTY_HAND, w) for w in slots["weapon2h"]]
     return combos
+
+
+def is_unique(item: dict) -> bool:
+    return item.get("rarity") == "Unique"
 
 
 def stat(item: dict, key: str) -> float:
@@ -90,10 +115,16 @@ def total(combo: Combo, key: str) -> float:
 
 
 def perks(combo: Combo, mythic: bool) -> list[str]:
+    """Active perks: base perks, plus the Mythic perk (when mythic) and, for unique items,
+    the rolled perk and the unique perk, which are always active."""
     names = [i["perk"] for i in combo.items if i["perk"]]
-    if mythic:
-        names += [i["mythic_perk"] for i in combo.items if i["mythic_perk"]]
+    names += [i["rolled_perk"] for i in combo.items if is_unique(i) and i.get("rolled_perk")]
+    names += [i["mythic_perk"] for i in combo.items if i["mythic_perk"] and (mythic or is_unique(i))]
     return names
+
+
+def perk_total(combo: Combo, mythic: bool, table: dict[str, float]) -> float:
+    return sum(table.get(p, 0) for p in perks(combo, mythic))
 
 
 def required_attributes(combo: Combo) -> list[str]:
@@ -102,11 +133,17 @@ def required_attributes(combo: Combo) -> list[str]:
 
 
 def hands(combo: Combo) -> str:
+    if combo.left is FREE_HAND:
+        return "1 mano"
     return {"shield": "1 mano + scudo", "offhand": "Doppia arma", "none": "2 mani"}[combo.left["slot"]]
 
 
 def is_heavy(combo: Combo) -> bool:
     return combo.armor["perk"] == "Heavy"
+
+
+def has_perk(combo: Combo, name: str, mythic: bool = True) -> bool:
+    return name in perks(combo, mythic)
 
 
 def notch_active(combo: Combo) -> bool:
@@ -116,6 +153,8 @@ def notch_active(combo: Combo) -> bool:
 
 def resistance(combo: Combo) -> float:
     res = total(combo, "Resistance")
+    if has_perk(combo, "Resistant"):
+        res *= perk_effects.ROLLED_BONUS
     if is_heavy(combo):
         res *= HEAVY_RESISTANCE
     if notch_active(combo):
@@ -131,7 +170,14 @@ def block_chance(combo: Combo, mythic: bool) -> float:
 
 
 def armor_by_type(combo: Combo) -> list[float]:
-    return [stat(combo.armor, t) + stat(combo.left, t) for t in DAMAGE_TYPES]
+    boosts = {"Slash Armor": "Guarded", "Thrust Armor": "Fortified"}   # rolled perks: +28% of that armor type
+    return [(stat(combo.armor, t) + stat(combo.left, t))
+            * (perk_effects.ROLLED_BONUS if boosts.get(t) and has_perk(combo, boosts[t]) else 1)
+            for t in DAMAGE_TYPES]
+
+
+def evasion(combo: Combo) -> float:
+    return total(combo, "Evasion") + perk_total(combo, True, perk_effects.EVASION_BONUS)
 
 
 def defense(combo: Combo) -> float:
@@ -142,17 +188,24 @@ def defense(combo: Combo) -> float:
 def survival(combo: Combo, mythic: bool) -> float:
     block = min(block_chance(combo, mythic) / 100, MAX_BLOCK)
     value = defense(combo) / (1 - block)
-    value /= 1 - stat(combo.armor, "DMG Reduction(%)") / 100
+    value /= 1 - min(total(combo, "DMG Reduction(%)"), 60) / 100
     value *= 1 + resistance(combo) / 100
-    value *= 1 + EVASION_FACTOR * total(combo, "Evasion") / 100
-    value *= 1 + AP_REDUCTION_FACTOR * stat(combo.left, "Armor Piercing Reduction(%)") / 100
+    value *= 1 + EVASION_FACTOR * evasion(combo) / 100
+    ap_red = total(combo, "Armor Piercing Reduction(%)") + perk_total(combo, mythic, perk_effects.AP_REDUCTION_BONUS)
+    value *= 1 + AP_REDUCTION_FACTOR * ap_red / 100
+    crit_dr = total(combo, "Crit DMG Reduction(%)") + perk_total(combo, mythic, perk_effects.CRIT_DR_BONUS)
+    value *= 1 + CRIT_DR_VALUE * crit_dr / 100
+    area_dr = total(combo, "Area DMG Reduction(%)") + perk_total(combo, mythic, perk_effects.AREA_DR_BONUS)
+    value *= 1 + AREA_DR_VALUE * area_dr / 100
     for name in perks(combo, mythic):
         value *= perk_effects.survival_factor(name)
     return value
 
 
 def weapon_dps(weapon: dict) -> float:
-    return stat(weapon, "Damage") * stat(weapon, "Attack per Minute") / 60
+    """Damage x attacks per minute / 60. The game's own DPS, when known (unique items), wins:
+    it matches this formula except for area weapons such as the Holy Grenade."""
+    return stat(weapon, "In-game DPS") or stat(weapon, "Damage") * stat(weapon, "Attack per Minute") / 60
 
 
 def offhand_dps(combo: Combo) -> float:
@@ -169,8 +222,16 @@ def offhand_dps(combo: Combo) -> float:
 def offense(combo: Combo, mythic: bool) -> float:
     weapon = combo.weapon
     value = (weapon_dps(weapon) + offhand_dps(combo)) * (HEAVY_ATTACK_SPEED if is_heavy(combo) else 1)
-    value *= (1 + total(combo, "Precision") / 100) * (NOTCH_BONUS if notch_active(combo) else 1)
-    value *= 1 + CRIT_VALUE * total(combo, "Crit Chance") / 100
+    value *= 1 + perk_total(combo, mythic, perk_effects.ATTACK_SPEED_BONUS) / 100
+    apm = stat(weapon, "Attack per Minute")
+    if apm:
+        value *= 1 + perk_total(combo, mythic, perk_effects.EXTRA_APM) / apm
+    precision = total(combo, "Precision") * (1 + perk_total(combo, mythic, perk_effects.PRECISION_BONUS) / 100)
+    value *= (1 + PRECISION_VALUE * precision / 100) * (NOTCH_BONUS if notch_active(combo) else 1)
+    crit = total(combo, "Crit Chance") + perk_total(combo, mythic, perk_effects.CRIT_CHANCE_BONUS)
+    crit_dmg = total(combo, "Crit DMG(%)") + perk_total(combo, mythic, perk_effects.CRIT_DMG_BONUS)
+    value *= 1 + CRIT_VALUE * min(crit, 100) / 100 * (1 + crit_dmg / 100)
+    value *= 1 + BLOCK_IGNORE_VALUE * stat(weapon, "Block Ignore Chance(%)") / 100
     value *= 1 + ARMOR_PIERCING_VALUE * (stat(weapon, "Armor Piercing(%)") + stat(combo.left, "Armor Piercing(%)")) / 100
     value *= 1 + AREA_CHANCE_VALUE * stat(weapon, "Area Chance(%)") / 100
     value *= 1 + DAMAGE_RADIUS_VALUE * stat(weapon, "Damage Radius")
@@ -205,11 +266,12 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
         "survival_score": round(surv_n, 1), "offense_score": round(off_n, 1),
         "blunt_armor": blunt, "slash_armor": slash, "thrust_armor": thrust,
         "block_pct": block_chance(combo, mythic), "resistance": round(resistance(combo), 1),
-        "evasion": total(combo, "Evasion"), "precision": total(combo, "Precision"),
+        "evasion": evasion(combo), "precision": total(combo, "Precision"),
         "weapon_dps": round(weapon_dps(combo.weapon), 1), "offhand_dps": round(offhand_dps(combo), 1),
         "range_m": stat(combo.weapon, "Range(M)"),
         "weight": total(combo, "Weight"),
         "perks": ", ".join(perks(combo, mythic)),
+        "unique_items": [i["name"] for i in combo.items if is_unique(i)],
     }
 
 
@@ -220,6 +282,10 @@ def score_all(slots: dict[str, list[dict]], mythic: bool) -> list[dict]:
     rows = [combo_row(c, 100 * s / best_surv, 100 * o / best_off, mythic) for c, s, o in raw]
     rows.sort(key=lambda r: (-r["tank_score"], -r["survival_score"], r["armor"], r["shield"], r["weapon"]))
     return [{"rank": rank, **row} for rank, row in enumerate(rows, 1)]
+
+
+def flat(value):
+    return ", ".join(value) if isinstance(value, list) else value
 
 
 def write_sqlite(path: Path, slots: dict[str, list[dict]], rankings: dict[str, list[dict]]) -> None:
@@ -237,14 +303,14 @@ def write_sqlite(path: Path, slots: dict[str, list[dict]], rankings: dict[str, l
             cols = list(rows[0].keys())
             db.execute(f"CREATE TABLE {table} ({', '.join(cols)})")
             db.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' * len(cols))})",
-                           [tuple(r[c] for c in cols) for r in rows])
+                           [tuple(flat(r[c]) for c in cols) for r in rows])
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({k: flat(v) for k, v in r.items()} for r in rows)
 
 
 def main() -> None:

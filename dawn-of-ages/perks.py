@@ -26,7 +26,19 @@ OFFENSE = {
     "Punishing Hit": 1.08, "Life Ender": 1.08, "Riposte": 1.08,
 }
 
-# Extra perks of Mythic items.
+# Stat perks: added to the named stat (percentage points), or multiplying it (ROLLED_BONUS).
+ROLLED_BONUS = 1.28               # Guarded (slash armor), Fortified (thrust armor), Resistant (resistance)
+EVASION_BONUS = {"Swift": 20}
+ATTACK_SPEED_BONUS = {"Swift": 10, "Berserk": 4}          # Berserk: 40% chance x +20% for 5s
+EXTRA_APM = {"Steady Aim": 2}
+PRECISION_BONUS = {"Steady Aim": 20}                      # % of the combo's precision
+CRIT_CHANCE_BONUS = {"Lucky Strike": 28}
+CRIT_DMG_BONUS = {"Devastating": 28}
+AP_REDUCTION_BONUS = {"Iron Fortress": 25, "Durable": 20}
+CRIT_DR_BONUS = {"Durable": 30}
+AREA_DR_BONUS = {"Iron Fortress": 25}
+
+# Extra perks of Mythic items, and the unique perk of unique items.
 MYTHIC_BLOCK_BONUS = {"Bulwark": 25, "Missile Cover": 10}
 MYTHIC_SURVIVAL = {
     "Slow but Steady": 1.25,      # +150% resistance, but only for the first 22s
@@ -35,6 +47,15 @@ MYTHIC_SURVIVAL = {
     "Recovery": 1.05,             # +40% healing received
     "Seam of Evasion": 1.05,      # +150% evasion vs thrust attacks
     "Shatterproof": 1.05,         # +50% DR vs area damage
+    # unique items
+    "Defence Tower": 1.08,        # blocks: +5% armor (3 stacks) and area DR aura for allies
+    "Unyielding Stance": 1.12,    # parry: +20% resistance and +20% DR (3 stacks)
+    "Avalanche": 1.05,            # +20% DR after being blocked
+    "Cold Blood": 1.10,           # parry: enemy -80% attack speed, -30% resistance
+    "Eclipse": 1.06,              # crit: enemy -40% crit chance
+    "Vortex": 1.03,               # hit units -12% range
+    "Infiltration": 1.10,         # almost no aggro until the first attack
+    "Flowing Steel": 1.04,        # evading: +50% parry chance
 }
 MYTHIC_OFFENSE = {
     "Paralyze": 1.06, "Bong Bong": 1.05, "Reckless Swing": 1.04, "Shield Rush": 1.04,
@@ -42,6 +63,10 @@ MYTHIC_OFFENSE = {
     "Killer Instinct": 1.06, "Mirror Damage": 1.05,
     "Signal Color": 1.10, "Greek Fire": 1.30, "Falcon's Prey": 1.06, "Epicentre": 1.25,
     "Disruption": 1.08, "Blast": 1.05, "Headshot": 1.10, "Fragmentation": 1.40,
+    # unique items
+    "Rupture": 1.08, "Dragon Bite": 1.15, "Martyr": 1.10, "Avalanche": 1.10, "Black Powder Surge": 1.10,
+    "Suppression": 1.06, "Rivers of Blood": 1.15, "Flowing Steel": 1.05, "Cold Blood": 1.05,
+    "Infiltration": 1.05,         # first strike from behind the enemy lines
 }
 
 

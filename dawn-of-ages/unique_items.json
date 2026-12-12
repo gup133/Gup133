@@ -1,0 +1,570 @@
+{
+  "source": "In-game screenshots sent by the user (2026-12-12): info screen + perk screen for each item",
+  "note": "Hands read from the L/R icons: L+R = two-hand, L only = left hand, none = one-hand. rolled_perk is the random (rerollable) Legendary perk shown on the user's item. power_rating is the big number next to the damage type. 'In-game DPS' is the game's own figure, kept for checking.",
+  "items": [
+    {
+      "slot": "weapon2h",
+      "name": "Holy Grenade",
+      "category": "Ranged",
+      "subtype": "Granata",
+      "type": "Blunt",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 4,
+        "INT": 10,
+        "DEX": 4
+      },
+      "rolled_perk": "Lucky Strike",
+      "rolled_perk_description": "Critical Hit Chance increased by 28%.",
+      "perk": "Concussion",
+      "perk_description": "A critical hit has a 60% chance to reduce the target's movement speed by -80% and precision by -50%. (3.5s, 1 stack)",
+      "mythic_perk": "Eclipse",
+      "mythic_perk_description": "A critical hit has a 80% chance to reduce the target's crit chance by -40%. (9s, 2 stacks)",
+      "stats": {
+        "Damage": 1259,
+        "Armor Piercing(%)": 6,
+        "Attack per Minute": 12,
+        "Range(M)": 10.3,
+        "Precision": 40,
+        "Crit DMG(%)": 40,
+        "Crit Chance": 16,
+        "Evasion": 18,
+        "Troop Reduction": -7,
+        "In-game DPS": 984
+      },
+      "power_rating": 2128
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Dragon Reflex Bow",
+      "category": "Ranged",
+      "subtype": "Arco",
+      "type": "Thrust",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "INT": 8,
+        "DEX": 11
+      },
+      "rolled_perk": "Devastating",
+      "rolled_perk_description": "Critical Damage increased by 28%.",
+      "perk": "Calibration",
+      "perk_description": "A successful hit has a 50% chance to increase precision by 40% for the next attack.",
+      "mythic_perk": "Dragon Bite",
+      "mythic_perk_description": "Damage increased by 30% and +20% armor piercing against targets with more than 50% health.",
+      "stats": {
+        "Damage": 837,
+        "Armor Piercing(%)": 16,
+        "Attack per Minute": 30.6,
+        "Range(M)": 25,
+        "Precision": 102,
+        "Crit DMG(%)": 20,
+        "Crit Chance": 40,
+        "Troop Reduction": -3,
+        "Weight": 14,
+        "In-game DPS": 427
+      },
+      "power_rating": 3057
+    },
+    {
+      "slot": "weapon",
+      "name": "Holy Lance",
+      "category": "Spear",
+      "subtype": "Spear",
+      "type": "Thrust",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "END",
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "INT": 7,
+        "DEX": 8,
+        "END": 6
+      },
+      "rolled_perk": "Swift",
+      "rolled_perk_description": "Attack Speed increased by 10% and Evasion increased by 20%.",
+      "perk": "Bodkin Point",
+      "perk_description": "+15% Armor Piercing, but Turn Speed decreased by -30%.",
+      "mythic_perk": "Martyr",
+      "mythic_perk_description": "Damage increased by 1% for each allied unit that died. (max 40 stacks)",
+      "stats": {
+        "Damage": 1122,
+        "Charge DMG(%)": 71,
+        "Armor Piercing(%)": 31,
+        "Attack per Minute": 36.3,
+        "Range(M)": 2.7,
+        "Precision": 78,
+        "Crit DMG(%)": 30,
+        "Crit Chance": 20,
+        "Parry Chance(%)": 10,
+        "In-game DPS": 678
+      },
+      "power_rating": 3375
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Kai Shan Fu",
+      "category": "Axe",
+      "subtype": "Axe",
+      "type": "Slash",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "END",
+        "INT"
+      ],
+      "required_attribute_levels": {
+        "STR": 8,
+        "INT": 6,
+        "END": 7
+      },
+      "rolled_perk": "Swift",
+      "rolled_perk_description": "Attack Speed increased by 10% and Evasion increased by 20%.",
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a chance to reduce the armor of the target. (3 stacks)",
+      "mythic_perk": "Avalanche",
+      "mythic_perk_description": "+100% Block Ignore Chance and +20% Damage Reduction, and attack and movement speed increased by 15% after being blocked. (12s, 1 stack)",
+      "stats": {
+        "Damage": 1482,
+        "Armor Piercing(%)": 24,
+        "Attack per Minute": 29.2,
+        "Range(M)": 2.9,
+        "Area Chance(%)": 30,
+        "Precision": 30,
+        "Crit DMG(%)": 66,
+        "Crit Chance": 40,
+        "Block Ignore Chance(%)": 46,
+        "In-game DPS": 720
+      },
+      "power_rating": 5351
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Tabar Zin",
+      "category": "Axe",
+      "subtype": "Axe",
+      "type": "Slash",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "required_attribute_levels": {
+        "STR": 7,
+        "AGI": 6,
+        "END": 7
+      },
+      "rolled_perk": "Swift",
+      "rolled_perk_description": "Attack Speed increased by 10% and Evasion increased by 20%.",
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a chance to reduce the armor of the target. (3 stacks)",
+      "mythic_perk": "Vortex",
+      "mythic_perk_description": "Units being hit have -12% range. (5s, 2 stacks)",
+      "stats": {
+        "Damage": 1400,
+        "Charge DMG(%)": 10,
+        "Armor Piercing(%)": 22,
+        "Attack per Minute": 36,
+        "Range(M)": 2.8,
+        "Area Chance(%)": 50,
+        "Precision": 60,
+        "Crit DMG(%)": 66,
+        "Crit Chance": 52,
+        "In-game DPS": 840
+      },
+      "power_rating": 7123
+    },
+    {
+      "slot": "offhand",
+      "name": "Trident de Montserrat",
+      "category": "Sword",
+      "subtype": "Pugnale",
+      "type": "Thrust",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 5,
+        "AGI": 7,
+        "DEX": 8
+      },
+      "rolled_perk": "Swift",
+      "rolled_perk_description": "Attack Speed increased by 10% and Evasion increased by 20%.",
+      "perk": "Riposte",
+      "perk_description": "After making a parry, the crit chance is increased by 60%. (4s, cooldown 6s)",
+      "mythic_perk": "Cold Blood",
+      "mythic_perk_description": "After a successful parry, the enemy's attack speed is reduced by -80% and the enemy's resistance by -30%. (5s, cooldown 5s)",
+      "stats": {
+        "Damage": 524,
+        "Armor Piercing(%)": 30,
+        "Precision": 58,
+        "Crit DMG(%)": 25,
+        "Crit Chance": 58,
+        "Parry Chance(%)": 28,
+        "Evasion": 13,
+        "Resistance": 30,
+        "Troop Reduction": -2,
+        "Weight": 6
+      },
+      "power_rating": 875
+    },
+    {
+      "slot": "weapon",
+      "name": "Blackbeard's Sword",
+      "category": "Sword",
+      "subtype": "Sword",
+      "type": "Slash",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "END",
+        "INT"
+      ],
+      "required_attribute_levels": {
+        "STR": 8,
+        "INT": 7,
+        "END": 9
+      },
+      "rolled_perk": "Lucky Strike",
+      "rolled_perk_description": "Critical Hit Chance increased by 28%.",
+      "perk": "Bleeding",
+      "perk_description": "Every critical hit applies Bleeding, dealing 24% damage per second and reducing Healing by -15%. (10s, 3 stacks)",
+      "mythic_perk": "Black Powder Surge",
+      "mythic_perk_description": "Every unit hit has -50% resistance and receives 100% more fire damage. (4s, cooldown 4s)",
+      "stats": {
+        "Damage": 1344,
+        "Attack per Minute": 25,
+        "Range(M)": 1.6,
+        "Precision": 74,
+        "Crit DMG(%)": 26,
+        "Crit Chance": 56,
+        "Evasion": 10,
+        "Resistance": 24,
+        "Troop Reduction": -1,
+        "In-game DPS": 560
+      },
+      "power_rating": 2210
+    },
+    {
+      "slot": "weapon",
+      "name": "Tizona",
+      "category": "Sword",
+      "subtype": "Sword",
+      "type": "Thrust",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "END",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 9,
+        "DEX": 6,
+        "END": 8
+      },
+      "rolled_perk": "Lucky Strike",
+      "rolled_perk_description": "Critical Hit Chance increased by 28%.",
+      "perk": "Bleeding",
+      "perk_description": "Every critical hit applies Bleeding, dealing 24% damage per second and reducing Healing by -15%. (10s, 3 stacks)",
+      "mythic_perk": "Suppression",
+      "mythic_perk_description": "A critical hit removes all battle buffs from the target. The target also cannot be buffed for a short time. (4s, cooldown 4s)",
+      "stats": {
+        "Damage": 1265,
+        "Armor Piercing(%)": 6,
+        "Attack per Minute": 34,
+        "Range(M)": 1.7,
+        "Precision": 88,
+        "Crit DMG(%)": 80,
+        "Crit Chance": 52,
+        "Parry Chance(%)": 12,
+        "Resistance": 10,
+        "In-game DPS": 717
+      },
+      "power_rating": 3174
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Katana",
+      "category": "Sword",
+      "subtype": "Sword",
+      "type": "Slash",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 9,
+        "AGI": 6,
+        "DEX": 8
+      },
+      "rolled_perk": "Rupture",
+      "rolled_perk_description": "Critical hits reduce the resistance of the target by -12% and the armor by -2%. (5 stacks)",
+      "perk": "Rivers of Blood",
+      "perk_description": "Every critical hit applies Bleeding, dealing 48% damage per second and reducing Healing by -30%. (10s, 3 stacks)",
+      "mythic_perk": "Flowing Steel",
+      "mythic_perk_description": "Evading an enemy attack increases Block Ignore Chance and Parry Chance by 50%. (6s, cooldown 3s, 2 stacks)",
+      "stats": {
+        "Damage": 1552,
+        "Armor Piercing(%)": 42,
+        "Attack per Minute": 38.9,
+        "Range(M)": 1.8,
+        "Area Chance(%)": 15,
+        "Precision": 68,
+        "Crit DMG(%)": 51,
+        "Crit Chance": 44,
+        "Block Ignore Chance(%)": 26,
+        "In-game DPS": 1005
+      },
+      "power_rating": 5150
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Montante",
+      "category": "Sword",
+      "subtype": "Sword",
+      "type": "Slash",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 9,
+        "AGI": 6,
+        "DEX": 8
+      },
+      "rolled_perk": "Swift",
+      "rolled_perk_description": "Attack Speed increased by 10% and Evasion increased by 20%.",
+      "perk": "Sword Dance",
+      "perk_description": "Each hit increases attack speed by 5%. (6s, 6 stacks)",
+      "mythic_perk": "Unyielding Stance",
+      "mythic_perk_description": "On parrying an attack, increases resistance by 20% and grants +20% damage reduction. (10s, cooldown 1s, 3 stacks)",
+      "stats": {
+        "Damage": 1801,
+        "Armor Piercing(%)": 33,
+        "Attack per Minute": 30,
+        "Range(M)": 2.5,
+        "Area Chance(%)": 29,
+        "Precision": 40,
+        "Crit DMG(%)": 46,
+        "Crit Chance": 36,
+        "Block Ignore Chance(%)": 36,
+        "In-game DPS": 901
+      },
+      "power_rating": 8993
+    },
+    {
+      "slot": "shield",
+      "name": "Tower Shield",
+      "category": "Shield",
+      "subtype": "Shield",
+      "type": "Heavy",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "required_attribute_levels": {
+        "STR": 10,
+        "END": 10
+      },
+      "rolled_perk": "Guarded",
+      "rolled_perk_description": "Slash Armor increased by 28%.",
+      "perk": "Tanky",
+      "perk_description": "25% chance to increase the armor by 30% after receiving damage. (1.1s, cooldown 3s, 1 stack)",
+      "mythic_perk": "Defence Tower",
+      "mythic_perk_description": "Successful blocks increase armor by 5% and grant +5% area damage reduction to all allies in a 6m radius. (10s, 3 stacks)",
+      "stats": {
+        "Blunt Armor": 182,
+        "Slash Armor": 186,
+        "Thrust Armor": 392,
+        "Armor Piercing Reduction(%)": 10,
+        "Block Chance(%)": 27,
+        "DMG Reduction(%)": 10,
+        "Crit DMG Reduction(%)": 10,
+        "Resistance": 65,
+        "Evasion": -20,
+        "Crit DMG(%)": 15
+      },
+      "power_rating": 2207
+    },
+    {
+      "slot": "armor",
+      "name": "Gaya Armor",
+      "category": "Armor",
+      "subtype": "Armor",
+      "type": "Heavy",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "required_attribute_levels": {
+        "STR": 8,
+        "AGI": 7,
+        "END": 10
+      },
+      "rolled_perk": "Fortified",
+      "rolled_perk_description": "Thrust Armor increased by 28%.",
+      "perk": "Heavy",
+      "perk_description": "Resistance increased by 30%, but Attack Speed reduced by -10%.",
+      "mythic_perk": "Iron Fortress",
+      "mythic_perk_description": "+25% area damage reduction and armor piercing reduction.",
+      "stats": {
+        "Blunt Armor": 454,
+        "Slash Armor": 555,
+        "Thrust Armor": 795,
+        "Armor Piercing Reduction(%)": 10,
+        "DMG Reduction(%)": 15,
+        "Resistance": 40,
+        "Evasion": 2,
+        "Precision": 8,
+        "Crit DMG(%)": 15,
+        "Crit Chance": 12
+      },
+      "power_rating": 3643
+    },
+    {
+      "slot": "armor",
+      "name": "Black Prince Brigandine",
+      "category": "Armor",
+      "subtype": "Armor",
+      "type": "Medium",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "STR",
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "STR": 9,
+        "INT": 9,
+        "DEX": 8
+      },
+      "rolled_perk": "Resistant",
+      "rolled_perk_description": "Resistance increased by 28%.",
+      "perk": "Berserk",
+      "perk_description": "40% chance to increase the attack speed by 20% after killing a target. (5s, cooldown 5s, 1 stack)",
+      "mythic_perk": "Durable",
+      "mythic_perk_description": "Crit damage reduction +30% and armor piercing reduction +20%.",
+      "stats": {
+        "Blunt Armor": 639,
+        "Slash Armor": 878,
+        "Thrust Armor": 533,
+        "Resistance": 70,
+        "Evasion": -4,
+        "Precision": 24,
+        "Crit DMG(%)": 14,
+        "Crit Chance": 20,
+        "Troop Reduction": -1,
+        "Weight": 26
+      },
+      "power_rating": 3781
+    },
+    {
+      "slot": "armor",
+      "name": "Janissary Armor",
+      "category": "Armor",
+      "subtype": "Armor",
+      "type": "Light",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "INT": 9,
+        "DEX": 10
+      },
+      "rolled_perk": "Fortified",
+      "rolled_perk_description": "Thrust Armor increased by 28%.",
+      "perk": "Integrity",
+      "perk_description": "+10% damage as long as the unit has full health.",
+      "mythic_perk": "Steady Aim",
+      "mythic_perk_description": "Precision increased by 20% and +2 attacks per minute.",
+      "stats": {
+        "Blunt Armor": 580,
+        "Slash Armor": 422,
+        "Thrust Armor": 316,
+        "Area DMG Reduction(%)": 10,
+        "Crit DMG Reduction(%)": 10,
+        "Resistance": -2,
+        "Evasion": 17,
+        "Precision": 70,
+        "Crit DMG(%)": 25,
+        "Crit Chance": 32
+      },
+      "power_rating": 2818
+    },
+    {
+      "slot": "armor",
+      "name": "Togakure Armor",
+      "category": "Armor",
+      "subtype": "Armor",
+      "type": "Light",
+      "epoch": "Unico",
+      "rarity": "Unique",
+      "required_attributes": [
+        "AGI",
+        "INT",
+        "DEX"
+      ],
+      "required_attribute_levels": {
+        "AGI": 10,
+        "INT": 7,
+        "DEX": 8
+      },
+      "rolled_perk": "Resistant",
+      "rolled_perk_description": "Resistance increased by 28%.",
+      "perk": "Integrity",
+      "perk_description": "+10% damage as long as the unit has full health.",
+      "mythic_perk": "Infiltration",
+      "mythic_perk_description": "Infiltrates the enemy army from the other side of the battlefield. Draws almost no aggro until it makes its first attack. Cannot be combined with shields or off-hand equipment.",
+      "stats": {
+        "Blunt Armor": 610,
+        "Slash Armor": 465,
+        "Thrust Armor": 508,
+        "Area DMG Reduction(%)": 20,
+        "Resistance": -14,
+        "Evasion": 58,
+        "Precision": 36,
+        "Crit DMG(%)": 12,
+        "Crit Chance": 18,
+        "Troop Reduction": -2
+      },
+      "power_rating": 3120
+    }
+  ]
+}

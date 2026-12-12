@@ -64,6 +64,9 @@
   .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px;
          background: var(--accent-soft); color: var(--accent); margin-right: 3px; cursor: help; }
   .tag.m { background: var(--mythic-soft); color: var(--mythic); border: 1px solid var(--mythic); }
+  .tag.u { background: var(--accent); color: var(--panel); border: 1px solid var(--accent); }
+  .uq { color: var(--accent); font-weight: 600; }
+  .uq::before { content: "★ "; }
   .attr { display: inline-block; min-width: 30px; text-align: center; font-size: 11px; font-weight: 600; padding: 1px 4px;
           border-radius: 4px; border: 1px solid var(--line); margin-right: 2px; cursor: help; }
   .muted { color: var(--muted); }
@@ -74,10 +77,12 @@
 </head>
 <body>
 <header>
-  <h1>Dawn of Ages – Database combo, tutti gli oggetti Mythic</h1>
+  <h1>Dawn of Ages – Database combo: oggetti Mythic e oggetti unici</h1>
   <p class="sub">__COUNT__ combinazioni: armatura (leggera, media, pesante) + mano sinistra (scudo, oppure seconda arma: Stiletto, Parrying Dagger, Javelin = <b>doppia arma</b>)
     + arma a una mano, oppure armatura + arma a due mani (mischia, archi, balestre, armi da fuoco, granate).
-    Ogni oggetto ha il perk base e il perk extra Mythic (<span class="tag m">viola</span>).
+    Ogni oggetto del wiki ha il perk base e il perk extra Mythic (<span class="tag m">viola</span>).
+    Gli <span class="uq">oggetti unici</span> (dai tuoi screenshot) hanno sempre attivi il perk casuale, il perk base e il perk
+    unico (<span class="tag u">oro</span>).
     <b>Sopravvivenza %</b> e <b>Danno %</b> sono relativi alla combo migliore: usa il cursore per bilanciarli.</p>
 </header>
 <main>
@@ -106,6 +111,7 @@
   <section class="panel controls" aria-label="Filtri">
     <label>Cerca <input id="q" type="search" placeholder="es. Pavise, Arquebus…"></label>
     <label>Ruolo <select id="f-role"><option value="">Tutti</option></select></label>
+    <label>Oggetti <select id="f-uniq"><option value="">Tutti</option></select></label>
     <label>Mani <select id="f-hands"><option value="">Tutte</option></select></label>
     <label>Classe armatura <select id="f-aclass"><option value="">Tutte</option></select></label>
     <label>Armatura <select id="f-armor"><option value="">Tutte</option></select></label>
@@ -150,7 +156,11 @@
 
   <footer>
     <p><b>Fonte:</b> dawn-of-ages.fandom.com/wiki/Item_List (statistiche degli oggetti Legendary a livello 5.9, a cui si
-      aggiunge il perk Mythic). Gli oggetti unici dei comandanti non sono inclusi: il wiki non ne riporta le statistiche.</p>
+      aggiunge il perk Mythic). <b>Oggetti unici</b>: trascritti dai tuoi screenshot (<code>unique_items.json</code>), quindi
+      al tuo livello di potenziamento, non a Legendary 5.9: per questo sono molto più forti degli oggetti del wiki.
+      Per confrontare solo gli oggetti del wiki scegli Oggetti = Solo oggetti del wiki e attiva <i>Percentuali relative</i>.
+      Per gli oggetti unici il DPS è quello mostrato dal gioco. Le icone L/R: solo L = mano secondaria, L+R = due mani.
+      Togakure Armor (Infiltration) non si combina con scudi o armi secondarie.</p>
     <p><b>Sopravvivenza %</b>: armatura media (75%) e del tipo più debole (25%) × 1/(1−Block/Parry) × (1+resistenza/100)
       × evasione × riduzione danni × perk, in % della combo migliore. <b>Danno %</b>: danno × attacchi/s × precisione ×
       critico × perforazione × area/raggio di esplosione × perk, in % della combo migliore. <b>Punteggio</b> = peso scelto
@@ -172,12 +182,14 @@
   const $ = (id) => document.getElementById(id);
   const tbody = document.querySelector("#t tbody");
   const headers = [...document.querySelectorAll("#t th")];
-  const filters = { role: $("f-role"), hands: $("f-hands"), armor_class: $("f-aclass"), armor: $("f-armor"),
+  const filters = { uniq: $("f-uniq"), role: $("f-role"), hands: $("f-hands"), armor_class: $("f-aclass"), armor: $("f-armor"),
                     shield: $("f-shield"), weapon_class: $("f-wclass"), weapon: $("f-weapon") };
   let sortKey = "score", sortDir = -1, showAll = false;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   rows.forEach((r) => { r.attrs = r.required_attributes ? r.required_attributes.split(", ") : []; });
+  const name = (r, n) => r.unique_items.includes(n) ? `<span class="uq" title="Oggetto unico">${esc(n)}</span>` : esc(n);
+  const uniquePerk = new Set(Object.entries(perks).filter(([, d]) => d.startsWith("[Unico")).map(([p]) => p));
 
   for (const [key, el] of Object.entries(filters)) {
     [...new Set(rows.map((r) => r[key]))].sort().forEach((v) => el.add(new Option(v, v)));
@@ -189,8 +201,8 @@
 
   function perkTags(r) {
     return r.perks.split(", ").filter(Boolean).map((p) => {
-      const mythic = r.mythic_perks.includes(p);
-      return `<span class="tag${mythic ? " m" : ""}" title="${esc(perks[p] || p)}">${esc(p)}</span>`;
+      const cls = uniquePerk.has(p) ? " u" : r.mythic_perks.includes(p) ? " m" : "";
+      return `<span class="tag${cls}" title="${esc(perks[p] || p)}">${esc(p)}</span>`;
     }).join("");
   }
   const attrTags = (r) => r.attrs.map((a) => `<span class="attr" title="${esc(r.item_attributes)}">${a}</span>`).join("");
@@ -220,14 +232,15 @@
 
   function rowHtml(r) {
     const left = r.hands === "2 mani" ? '<span class="muted">— due mani</span>'
-      : `${esc(r.shield)} <span class="muted">(${esc(r.shield_class)})</span>`;
+      : r.hands === "1 mano" ? '<span class="muted">— mano libera (Infiltration)</span>'
+      : `${name(r, r.shield)} <span class="muted">(${esc(r.shield_class)})</span>`;
     return `<tr>
       <td class="num">${r.pos}</td><td class="num score">${r.score.toFixed(1)}</td>
       <td class="num">${pct(r.surv, "surv")}</td><td class="num">${pct(r.dmg, "dmg")}</td>
       <td>${esc(r.role)}</td>
-      <td>${esc(r.armor)} <span class="muted">(${esc(r.armor_class)})</span></td>
+      <td>${name(r, r.armor)} <span class="muted">(${esc(r.armor_class)})</span></td>
       <td>${left}</td>
-      <td>${esc(r.weapon)} <span class="muted">(${esc(r.weapon_class)})</span></td>
+      <td>${name(r, r.weapon)} <span class="muted">(${esc(r.weapon_class)})</span></td>
       <td>${attrTags(r)}</td>
       <td class="num">${r.block_pct}</td><td class="num">${r.resistance}</td>
       <td class="num">${r.blunt_armor}</td><td class="num">${r.slash_armor}</td><td class="num">${r.thrust_armor}</td>
@@ -277,14 +290,18 @@
   const isTwoHandMelee = (r) => r.hands === "2 mani" && r.role === "Mischia";
   const tanks = [...rows].sort((a, b) => b.tank_score - a.tank_score);
   const picks = [
-    [tanks[0], "Tank 1", "tank"], [tanks[1], "Tank 2", "tank"],
+    // Each unique item exists once: Tank 2 cannot reuse a unique item of Tank 1.
+    [tanks[0], "Tank 1", "tank"],
+    [tanks.find((r) => r !== tanks[0] && r.unique_items.every((u) => !tanks[0].unique_items.includes(u))),
+     "Tank 2 (senza gli unici del Tank 1)", "tank"],
+    [tanks.find((r) => !r.unique_items.length), "Miglior tank senza oggetti unici", "tank"],
     [best(isTwoHandMelee), "Miglior due mani (mischia)", "dps"],
     [best((r) => r.weapon_class === "Arco"), "Miglior arco", "dps"],
     [best((r) => r.weapon_class === "Arma da fuoco"), "Miglior arma da fuoco", "dps"],
   ].filter(([r]) => r);
   $("picks").innerHTML = picks.map(([r, label, kind]) => `
     <div class="pick"><h2>${label} · ${kind === "tank" ? "70/30" : "30/70 nella categoria"}</h2>
-      <div class="combo">${esc(r.armor)}${r.hands === "2 mani" ? "" : " + " + esc(r.shield)} + ${esc(r.weapon)}</div>
+      <div class="combo">${name(r, r.armor)}${r.hands.startsWith("1 mano +") || r.hands === "Doppia arma" ? " + " + name(r, r.shield) : ""} + ${name(r, r.weapon)}</div>
       <div class="why">Sopravvivenza ${r.survival_score.toFixed(1)}% · Danno ${r.offense_score.toFixed(1)}% ·
         Attributi ${esc(r.required_attributes)}</div>
       <div style="margin-top:6px">${perkTags(r)}</div></div>`).join("");

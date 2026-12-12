@@ -20,9 +20,12 @@ def perk_glossary(slots: dict[str, list[dict]]) -> dict[str, str]:
     glossary: dict[str, str] = {}
     for items in slots.values():
         for item in items:
-            glossary[item["perk"]] = item["perk_description"]
+            glossary.setdefault(item["perk"], item["perk_description"])
+            if item.get("rolled_perk"):
+                glossary.setdefault(item["rolled_perk"], f"[Perk casuale] {item['rolled_perk_description']}")
             if item["mythic_perk"]:
-                glossary[item["mythic_perk"]] = f"[Mythic – {item['name']}] {item['mythic_perk_description']}"
+                label = "Unico" if build_db.is_unique(item) else "Mythic"
+                glossary[item["mythic_perk"]] = f"[{label} – {item['name']}] {item['mythic_perk_description']}"
     return glossary
 
 
@@ -34,7 +37,8 @@ def build_rows(slots: dict[str, list[dict]]) -> list[dict]:
     mythic = mythic_perks_by_item(slots)
     rows = build_db.score_all(slots, mythic=True)
     return [{**row, "mythic_perks": [p for p in (mythic.get(row["armor"]), mythic.get(row["shield"]),
-                                                  mythic.get(row["weapon"])) if p]}
+                                                  mythic.get(row["weapon"])) if p],
+             "uniq": "Con oggetti unici" if row["unique_items"] else "Solo oggetti del wiki"}
             for row in rows]
 
 

@@ -17,26 +17,37 @@ OUTPUT = HERE / "schieramento.html"
 TEMPLATE = HERE / "schieramento_template.html"
 EMPTY = build_db.EMPTY_HAND["name"]
 
-# (id, line, nickname, armor, left hand, weapon, role text)
+# (id, line, nickname, armor, left hand, weapon, role text). Line 0 = behind the enemy lines.
+# Each unique item exists once, so each is used by at most one unit.
 UNITS = [
-    ("A", 1, "Muro", "Plate Armor", "Pavise Shield", "Morning Star",
-     "Tank principale al centro. Regge la carica (40% di parata con Bulwark) e con lo Stun apre la strada al Boia."),
-    ("B", 1, "Scudo anti-tiro", "Almain Rivet", "Pavise Shield", "Mace",
-     "Secondo tank, sul lato esposto ai tiratori nemici: Rainproof toglie il 30% dei danni a distanza. "
-     "Paralyze rallenta chi lo attacca."),
+    ("A", 1, "Torre", "Gaya Armor", "Tower Shield", "Tizona",
+     "Tank principale al centro, la combo più resistente del database. Iron Fortress lo protegge da granate e "
+     "perforazione; ogni parata (27% con la Tower Shield) attiva Defence Tower sugli alleati vicini. "
+     "Suppression: i suoi critici tolgono i buff ai nemici."),
+    ("B", 1, "Polveriera", "Black Prince Brigandine", "Trident de Montserrat", "Blackbeard's Sword",
+     "Secondo tank, offensivo, sul lato del Granatiere. Black Powder Surge: ogni nemico colpito ha −50% resistenza e "
+     "subisce il doppio dei danni da fuoco per 4 s. Cold Blood: dopo una parata il nemico perde l'80% di velocità "
+     "d'attacco e il 30% di resistenza."),
     ("C", 2, "Martello", "Chain Mail", EMPTY, "Pole Hammer",
      "Dietro i tank: con 2,2 m di portata colpisce sopra la prima linea e stordisce (Stun) i nemici agganciati ai tank."),
     ("D", 2, "Boia", "Chain Mail", EMPTY, "Executioner's Sword",
-     "Sul fianco del Muro. No Mercy: +400% di danno contro i nemici storditi da Muro, Scudo anti-tiro, Martello e Balestriere."),
-    ("E", 2, "Spaccacorazze", "Scale Armor", EMPTY, "Poleaxe",
-     "Dietro lo Scudo anti-tiro: 3,3 m di portata, Armor Breaking abbassa l'armatura dei nemici del 12% a ogni stack."),
+     "Sul fianco della Torre. No Mercy: +400% di danno contro i nemici storditi dal Martello e dal Balestriere."),
+    ("E", 2, "Spaccacorazze", "Scale Armor", EMPTY, "Tabar Zin",
+     "Dietro la Polveriera: Armor Breaking abbassa l'armatura dei nemici a ogni critico (52% di critico), "
+     "Vortex toglie il 12% di gittata a chi colpisce, il 50% di colpi ad area prende più nemici."),
     ("F", 3, "Granatiere", "Coat of Plates", EMPTY, "Firecracker",
-     "Il più vicino alla mischia tra i tiratori (12 m), grazie a un'armatura media robusta. Saboteur incendia e toglie "
-     "il 12% di armatura a fanteria leggera e media: accende il bersaglio per l'Arciere."),
+     "Dietro la Polveriera, a 12 m: lancia sui nemici appena colpiti da Black Powder Surge, che subiscono il doppio "
+     "dei danni da fuoco. Saboteur incendia e toglie armatura: accende il bersaglio per l'Arciere."),
     ("G", 3, "Arciere", "Chain Mail", EMPTY, "Recurve Bow",
-     "Signal Color: +100% precisione e +25% danno contro nemici feriti o in fiamme, cioè quelli colpiti dal Granatiere."),
+     "Signal Color: +100% precisione e +25% danno contro nemici feriti o in fiamme, cioè quelli del Granatiere."),
     ("H", 3, "Balestriere", "Chain Mail", EMPTY, "Arbalest",
      "Disruption: ogni critico stordisce per 2 s, anche da 18 m. Fornisce bersagli storditi al Boia."),
+    ("I", 3, "Cecchino", "Janissary Armor", EMPTY, "Dragon Reflex Bow",
+     "Il tiratore più forte, a 25 m. Dragon Bite: +30% danno e +20% perforazione contro nemici sopra il 50% di "
+     "vita, quindi apre il fuoco sui nemici che arrivano. Steady Aim e Calibration alzano la precisione."),
+    ("J", 0, "Infiltrato", "Togakure Armor", EMPTY, "Katana",
+     "Entra dal lato opposto del campo (Infiltration) e quasi non attira nemici fino al primo colpo: va sui "
+     "tiratori nemici. Rupture toglie resistenza e armatura, Rivers of Blood fa sanguinare e dimezza le cure."),
 ]
 SUPPORT = ("S", 2, "Cappellano", "Plague Doctor Armor", "Thurible",
            "Al centro, entro 5 m dai tank. Strong Believe (Mythic): +30% resistenza e +10% riduzione della perforazione "
@@ -44,51 +55,71 @@ SUPPORT = ("S", 2, "Cappellano", "Plague Doctor Armor", "Thurible",
 
 # (title, source unit ids, target unit ids, explanation, perks involved)
 SYNERGIES = [
-    ("Catena Stun → No Mercy", "ABCH", "D",
-     "Muro e Scudo anti-tiro stordiscono con i critici della mazza, il Martello dalla seconda linea, il Balestriere da "
-     "lontano. Ogni nemico stordito subisce +400% dal Boia e perde il 100% di evasione, quindi lo colpiscono tutti.",
-     ["Stun", "Disruption", "No Mercy"]),
+    ("Polvere nera → fuoco", "B", "FG",
+     "Il tuo esempio, rovesciato: qui è il tank a far lavorare meglio il Granatiere. Ogni nemico colpito dalla "
+     "Polveriera ha per 4 s −50% resistenza e +100% danni da fuoco: le granate del Granatiere e il fuoco di "
+     "Saboteur e Fragmentation fanno il doppio. Il Granatiere va dietro la Polveriera.",
+     ["Black Powder Surge", "Saboteur", "Fragmentation"]),
     ("Fuoco → Signal Color", "F", "G",
-     "Il Granatiere incendia i bersagli (Saboteur, Fragmentation): l'Arciere contro nemici in fiamme ha precisione "
-     "raddoppiata e +25% di danno. Il loro ruolo è proprio lavorare sullo stesso gruppo nemico.",
+     "Il Granatiere incendia i bersagli: l'Arciere contro nemici in fiamme ha precisione raddoppiata e +25% di danno.",
      ["Saboteur", "Fragmentation", "Signal Color"]),
-    ("Armature rotte", "EF", "CDGH",
-     "Armor Breaking (Spaccacorazze, si accumula) e Saboteur (Granatiere, solo su fanteria leggera e media) tolgono "
-     "armatura ai nemici: tutti i danni del gruppo crescono, soprattutto quelli dei colpi lenti e pesanti.",
-     ["Armor Breaking", "Saboteur"]),
-    ("Uccisioni → difesa dei tank", "DEFG", "A",
-     "Più nemici muoiono vicino al Muro, più dura: Blood Armor dà +20% di riduzione danni per 15 s dopo ogni uccisione "
-     "(fino a 2 volte). È qui che Coat of Plates + Firecracker fa lavorare meglio un tank: non lo protegge "
-     "direttamente, ma accelera le uccisioni davanti alla Plate Armor.",
-     ["Blood Armor", "Adrenaline Rush", "Berserk"]),
+    ("Catena Stun → No Mercy", "CH", "D",
+     "Il Martello stordisce dalla seconda linea, il Balestriere da lontano. Ogni nemico stordito subisce +400% dal "
+     "Boia e perde il 100% di evasione, quindi lo colpiscono tutti.",
+     ["Stun", "Disruption", "No Mercy"]),
+    ("Resistenza a pezzi", "BJ", "CDEGHI",
+     "Cold Blood (−30%) e Black Powder Surge (−50%) della Polveriera e Rupture dell'Infiltrato (−12% a critico, "
+     "5 volte) abbassano la resistenza dei nemici: tutti gli altri colpiscono più forte.",
+     ["Cold Blood", "Black Powder Surge", "Rupture"]),
+    ("Armature rotte", "EFJ", "CDGHI",
+     "Armor Breaking (Spaccacorazze), Saboteur (Granatiere) e Rupture (Infiltrato) tolgono armatura ai nemici: "
+     "crescono i danni di tutto il gruppo, soprattutto dei colpi lenti e pesanti.",
+     ["Armor Breaking", "Saboteur", "Rupture"]),
+    ("Torre di difesa", "A", "BCDES",
+     "Ogni parata della Torre dà +5% armatura a lei e +5% di riduzione dei danni ad area agli alleati entro 6 m, "
+     "fino a 3 volte: la seconda linea e il Cappellano devono stare a ridosso della Torre.",
+     ["Defence Tower", "Tanky", "Iron Fortress"]),
+    ("Uccisioni → Berserk", "DEFG", "B",
+     "Più nemici muoiono davanti alla Polveriera, più colpisce in fretta: Berserk dà il 40% di probabilità di +20% "
+     "velocità d'attacco dopo ogni uccisione, e più colpi vuol dire più Black Powder Surge.",
+     ["Berserk", "Black Powder Surge"]),
     ("Cura e resistenza", "S", "AB",
      "Il Cappellano tiene in piedi i due tank e, a inizio scontro, alza la loro resistenza del 30%: è il momento "
      "dell'impatto, quando la prima linea subisce di più. Quick Support riduce del 20% il tempo di ricarica delle cure.",
      ["Strong Believe", "Combat Mode", "Quick Support", "Bandage"]),
-    ("Controllo del fronte", "ABC", "FGH",
-     "Paralyze (−25% velocità d'attacco, movimento ed evasione) e gli stordimenti bloccano i nemici sui tank: "
-     "i tiratori della terza linea restano al sicuro e sparano su bersagli fermi.",
-     ["Paralyze", "Stun"]),
-    ("Riparo dai tiratori", "B", "EFG",
-     "Lo Scudo anti-tiro assorbe i tiri da quel lato (Rainproof, 40% di parata): dietro di lui stanno le unità meno "
-     "corazzate della seconda e terza linea.",
-     ["Rainproof", "Bulwark"]),
+    ("Spegnere il nemico", "ACE", "FGHI",
+     "Suppression toglie i buff ai nemici, Vortex riduce la loro gittata del 12%, lo Stun li ferma: restano bloccati "
+     "sui tank e i tiratori della terza linea sparano su bersagli fermi.",
+     ["Suppression", "Vortex", "Stun"]),
+    ("Prima e dopo", "I", "G",
+     "Cecchino e Arciere si dividono i bersagli: Dragon Bite rende di più sui nemici ancora sani (sopra il 50%), "
+     "Signal Color su quelli feriti o in fiamme. Il Cecchino apre, l'Arciere finisce.",
+     ["Dragon Bite", "Signal Color"]),
+    ("Doppio fronte", "J", "FGHI",
+     "L'Infiltrato attacca i tiratori nemici da dietro: invece di bersagliare la nostra terza linea, devono girarsi "
+     "o scappare. Il suo sanguinamento riduce anche le cure che ricevono.",
+     ["Infiltration", "Rivers of Blood"]),
 ]
 
 # (title, swap text, combo (armor, left, weapon), why)
 VARIANTS = [
-    ("Contro eserciti con molti tiratori", "Granatiere → Granatiere stordente",
-     ("Chain Mail", EMPTY, "Explosive Grenade"),
-     "Concussion: −50% precisione e −80% movimento ai nemici colpiti dai critici. Riduce i colpi che arrivano ai tank."),
+    ("Contro eserciti con molti critici", "Granatiere → Granatiere sacro",
+     ("Coat of Plates", EMPTY, "Holy Grenade"),
+     "Eclipse: −40% probabilità di critico ai nemici colpiti, Concussion: −50% precisione e −80% movimento. "
+     "Protegge i tank, ma è danno contundente: si perde la sinergia col fuoco della Polveriera."),
+    ("Contro muri di scudi", "Boia → Sfondascudi",
+     ("Chain Mail", EMPTY, "Kai Shan Fu"),
+     "Avalanche: dopo una parata nemica +100% di probabilità di ignorare la parata e +15% velocità. "
+     "Già di base ignora il 46% delle parate."),
+    ("Più danno in prima linea", "Polveriera → Duellante",
+     ("Black Prince Brigandine", "Trident de Montserrat", "Holy Lance"),
+     "7° nel database: la lancia fa più danno (Martyr: +1% per ogni alleato caduto), ma si perde Black Powder Surge."),
     ("Contro fanteria senza scudo", "Spaccacorazze → Falciatore",
      ("Scale Armor", EMPTY, "Guisarme"),
      "Merciless: +30% precisione e danno contro unità senza scudo; Interference rallenta il bersaglio."),
-    ("Più cure, tank che si rigenera", "Scudo anti-tiro → Tank rigenerante",
-     ("Lamellar Armor", "Pavise Shield", "Morning Star"),
-     "Recovery: +40% cure ricevute. Con il Cappellano vicino dura più a lungo di quanto dica il suo punteggio."),
-    ("Tank che contrattacca", "Muro → Duellante",
-     ("Plate Armor", "Parrying Dagger", "Morning Star"),
-     "Riposte: dopo una parata +60% di probabilità di critico per 4 s, quindi più Stun per il Boia. Meno difesa del Pavise."),
+    ("Secondo tank più difensivo", "Polveriera → Polveriera con scudo",
+     ("Black Prince Brigandine", "Pavise Shield", "Blackbeard's Sword"),
+     "Pavise invece del Trident: un po' più di sopravvivenza (Bulwark), metà del danno e niente Cold Blood."),
 ]
 
 
@@ -104,9 +135,12 @@ def perk_texts(slots: dict) -> dict[str, str]:
     texts = {}
     for item in item_index(slots).values():
         if item["perk"]:
-            texts[item["perk"]] = item["perk_description"]
+            texts.setdefault(item["perk"], item["perk_description"])
+        if item.get("rolled_perk"):
+            texts.setdefault(item["rolled_perk"], f"[Perk casuale] {item['rolled_perk_description']}")
         if item["mythic_perk"]:
-            texts[item["mythic_perk"]] = f"[Mythic – {item['name']}] {item['mythic_perk_description']}"
+            label = "Unico" if build_db.is_unique(item) else "Mythic"
+            texts[item["mythic_perk"]] = f"[{label} – {item['name']}] {item['mythic_perk_description']}"
     return texts
 
 
@@ -127,6 +161,9 @@ def resolve(slots: dict) -> dict:
     units.append({"id": sid, "line": sline, "nick": snick, "combo": f"{sarmor} + {sweapon}", "role": srole,
                   "row": {"survival_score": None, "offense_score": None, "required_attributes": ", ".join(attrs),
                           "perks": ", ".join(perks), "range_m": None}})
+    used = [n for u in UNITS for n in u[3:6] if build_db.is_unique(items.get(n, {}))]
+    if len(used) != len(set(used)):
+        raise ValueError(f"A unique item is used by more than one unit: {used}")
     ids = {u["id"] for u in units}
     known_perks = perk_texts(slots)
     for title, src, dst, _, perk_list in SYNERGIES:
@@ -165,9 +202,11 @@ def pct(value: float | None, cls: str) -> str:
 
 
 def render_board(units: list[dict]) -> str:
-    lines = {1: "Prima linea", 2: "Seconda linea", 3: "Terza linea – tiratori"}
-    out = ['<div class="enemy">▲ NEMICO ▲</div>']
+    lines = {0: "Dietro le linee nemiche", 1: "Prima linea", 2: "Seconda linea", 3: "Terza linea – tiratori"}
+    out = []
     for line, label in lines.items():
+        if line == 1:
+            out.append('<div class="enemy">▲ NEMICO ▲</div>')
         tokens = "".join(f'<a class="token l{u["line"]}{" sup" if u["id"] == SUPPORT[0] else ""}" href="#u-{u["id"]}">'
                          f'<b>{e(u["id"])}</b>{e(u["nick"])}</a>' for u in units if u["line"] == line)
         out.append(f'<div class="row"><span class="rowlbl">{label}</span><div class="tokens">{tokens}</div></div>')

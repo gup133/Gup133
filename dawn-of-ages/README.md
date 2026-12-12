@@ -4,17 +4,29 @@ Fonte dati: <https://dawn-of-ages.fandom.com/wiki/Item_List> (scaricata il 2026-
 Il wiki indica: *statistiche prese dalla schermata Epoch, oggetti **Legendary** a livello 5.9*.
 
 **Apri `classifica_mitica.html` nel browser**: database ordinabile e filtrabile di tutte le combo, con ogni oggetto
-considerato **Mythic** (perk base + perk extra Mythic).
+del wiki considerato **Mythic** (perk base + perk extra Mythic) e i tuoi **15 oggetti unici** (★) presi dagli screenshot.
 
 ## Cosa contiene
 
-2596 combinazioni:
-- 11 armature (4 leggere, 4 medie, 3 pesanti) × 9 scudi × 17 armi a una mano = 1683
-- 11 armature × 3 armi per la mano sinistra (Stiletto, Parrying Dagger, Javelin) × 17 armi a una mano = 561 **doppie armi**
-- 11 armature × 32 armi a due mani (19 da mischia + 3 archi, 4 balestre, 3 armi da fuoco, 3 granate) = 352
+4510 combinazioni (oggetti: 78 dal wiki + 15 unici):
+- 14 armature (wiki 11 + Gaya Armor, Black Prince Brigandine, Janissary Armor) × 14 mani sinistre (10 scudi, Tower Shield
+  compreso, + 4 armi secondarie, Trident de Montserrat compreso) × 20 armi a una mano = 3920, di cui le **doppie armi**
+  sono quelle con Stiletto, Parrying Dagger, Javelin o Trident
+- 14 armature × 38 armi a due mani (mischia, archi, balestre, armi da fuoco, granate) = 532
+- Togakure Armor (perk unico *Infiltration*: niente scudi né armi secondarie) × (20 armi a una mano con la mano libera
+  + 38 a due mani) = 58
 
-**Oggetti unici (dei comandanti):** non sono inclusi. Il wiki non ne riporta le statistiche: li nomina soltanto
-(es. Ulfberht, "equipaggiamento esclusivo dei comandanti"). Le 17 pagine del wiki sono state controllate tutte.
+Solo oggetti del wiki: 2596 combo (filtro *Oggetti = Solo oggetti del wiki*).
+
+**Oggetti unici** (`unique_items.json`): trascritti dai tuoi screenshot (schermata info + schermata perk), quindi al tuo
+livello di potenziamento e non a Legendary 5.9 come il wiki: per questo sono molto più forti e dominano la classifica.
+- Hanno sempre attivi il perk casuale (Legendary, rerollabile), il perk base e il perk unico.
+- Mani (icone L/R): solo L = mano secondaria (Tower Shield, Trident de Montserrat), L+R = due mani (Katana, Montante,
+  Kai Shan Fu, Tabar Zin, Dragon Reflex Bow, Holy Grenade), nessuna icona = arma principale a una mano (Holy Lance,
+  Blackbeard's Sword, Tizona).
+- Danno: si usa il DPS mostrato dal gioco. Coincide con danno × attacchi/min ÷ 60 per tutti tranne la Holy Grenade
+  (gioco 984, formula 252: probabilmente conta l'esplosione ad area).
+- Ogni unico esiste in una copia sola: nella pagina il Tank 2 non riusa gli unici del Tank 1.
 
 **Stendardi e armi di supporto** non sono nella classifica: la loro tabella sul wiki ha le colonne disallineate, quindi
 in `items.json` ne sono salvati solo perk e attributi (usati nello schieramento per il Cappellano).
@@ -30,36 +42,49 @@ in `items.json` ne sono salvati solo perk e attributi (usati nello schieramento 
 | Block/Parry % | Parata dello scudo + Parry dell'arma e della mano sinistra (+ Bulwark/Missile Cover Mythic) |
 | Gittata (m) | Portata dell'arma |
 
-Filtri: ruolo (mischia/distanza), mani, classe armatura, armatura, mano sinistra, tipo arma, arma, e
+Filtri: oggetti (con unici / solo wiki), ruolo (mischia/distanza), mani, classe armatura, armatura, mano sinistra, tipo arma, arma, e
 "solo combo che usano questi attributi" (es. lascia spuntati solo STR ed END).
 Con *Percentuali relative alle combo filtrate* le % vengono ricalcolate sulle sole combo visibili: utile per
 confrontare tra loro le armi a distanza, che fanno meno danni al secondo ma colpiscono da lontano.
 
-## Top 10 Tank (Mythic, 70% sopravvivenza / 30% danno)
+## Top 10 Tank (70% sopravvivenza / 30% danno)
 
 | # | Armatura | Mano sinistra | Arma | Attributi richiesti | Sopravv. % | Danno % | Tank score |
 |---|---|---|---|---|---|---|---|
-| 1 | Plate Armor | Pavise Shield | Cutlass | STR, AGI, END, INT | 100.0 | 33.4 | 80.0 |
-| 2 | Plate Armor | Pavise Shield | Scimitar | STR, AGI, END | 98.5 | 25.2 | 76.5 |
-| 3 | Plate Armor | Pavise Shield | Morning Star | STR, END | 91.9 | 40.8 | 76.5 |
-| 4 | Plate Armor | Pavise Shield | Mace | STR, END | 90.2 | 32.5 | 72.9 |
-| 5 | Plate Armor | Pavise Shield | War Axe | STR, AGI, END | 90.2 | 32.2 | 72.8 |
-| 6 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 90.2 | 29.2 | 71.9 |
-| 7 | Plate Armor | Pavise Shield | Doloire | STR, END | 90.2 | 27.7 | 71.5 |
-| 8 | Plate Armor | Pavise Shield | Messer | STR, AGI, END, INT | 90.2 | 27.3 | 71.3 |
-| 9 | Plate Armor | Pavise Shield | Club | STR, END | 90.2 | 26.9 | 71.2 |
-| 10 | Plate Armor | Pavise Shield | Seax | STR, AGI, END, INT | 90.2 | 26.2 | 71.0 |
+| 1 | Gaya Armor | Tower Shield | Tizona | STR, AGI, END, DEX | 98.2 | 26.7 | 76.7 |
+| 2 | Gaya Armor | Tower Shield | Holy Lance | STR, AGI, END, INT, DEX | 100.0 | 19.9 | 76.0 |
+| 3 | Black Prince Brigandine | Tower Shield | Tizona | STR, END, INT, DEX | 92.4 | 35.5 | 75.3 |
+| 4 | Black Prince Brigandine | Tower Shield | Holy Lance | STR, END, INT, DEX | 95.1 | 26.7 | 74.6 |
+| 5 | Gaya Armor | Tower Shield | Blackbeard's Sword | STR, AGI, END, INT | 92.9 | 17.8 | 70.3 |
+| 6 | Black Prince Brigandine | Tower Shield | Blackbeard's Sword | STR, END, INT, DEX | 86.7 | 23.1 | 67.6 |
+| 7 | Black Prince Brigandine | Trident de Montserrat | Holy Lance | STR, AGI, END, INT, DEX | 56.1 | 75.9 | 62.1 |
+| 8 | Black Prince Brigandine | Trident de Montserrat | Tizona | STR, AGI, END, INT, DEX | 56.4 | 74.1 | 61.7 |
+| 9 | Gaya Armor | Tower Shield | Scimitar | STR, AGI, END | 84.6 | 5.0 | 60.7 |
+| 10 | Gaya Armor | Tower Shield | Cutlass | STR, AGI, END, INT | 82.9 | 6.0 | 59.8 |
 
-Se vuoi una build solo **STR/END**, la migliore è Plate Armor + Pavise Shield + **Morning Star**
-(sopravvivenza 91.9%, danno 40.8%, #3).
+Con un solo esemplare per unico, i due tank migliori sono **Gaya Armor + Tower Shield + Tizona** (#1) e
+**Black Prince Brigandine + Trident de Montserrat + Holy Lance** (#7).
+
+### Solo oggetti del wiki (Mythic)
+
+| # | Armatura | Mano sinistra | Arma | Attributi richiesti | Sopravv. % | Danno % | Tank score |
+|---|---|---|---|---|---|---|---|
+| 983 | Plate Armor | Pavise Shield | Cutlass | STR, AGI, END, INT | 22.3 | 5.2 | 17.1 |
+| 1047 | Plate Armor | Pavise Shield | Scimitar | STR, AGI, END | 21.9 | 4.3 | 16.6 |
+| 1109 | Plate Armor | Pavise Shield | Morning Star | STR, END | 20.5 | 6.0 | 16.1 |
+| 1183 | Plate Armor | Pavise Shield | Mace | STR, END | 20.1 | 4.8 | 15.5 |
+| 1184 | Plate Armor | Pavise Shield | War Axe | STR, AGI, END | 20.1 | 4.9 | 15.5 |
+
+Build solo **STR/END**: Plate Armor + Pavise Shield + **Morning Star** (#1109).
 
 ## File
 
 | File | Contenuto |
 |---|---|
-| `classifica_mitica.html` | Database HTML ordinabile (oggetti Mythic) |
-| `schieramento.html` | Schieramento di 9 unità con le sinergie tra le combo (generato da `build_formation.py` + `schieramento_template.html`) |
-| `items.json` | Tutti gli oggetti: statistiche, attributi richiesti, perk e perk Mythic |
+| `classifica_mitica.html` | Database HTML ordinabile (oggetti Mythic + unici) |
+| `schieramento.html` | Schieramento di 11 unità con le sinergie tra le combo (generato da `build_formation.py` + `schieramento_template.html`) |
+| `items.json` | Tutti gli oggetti del wiki: statistiche, attributi richiesti, perk e perk Mythic |
+| `unique_items.json` | I 15 oggetti unici dagli screenshot: statistiche, livelli degli attributi, perk casuale/base/unico |
 | `tank_combos.sqlite` | Database SQLite: tabelle `items`, `combos_legendary`, `combos_mythic` |
 | `tank_combos_legendary.csv` / `tank_combos_mythic.csv` | Classifiche complete (perk base / con perk Mythic) |
 | `build_db.py` | Calcola punteggi, database e CSV (`python3 build_db.py`) |
@@ -73,11 +98,15 @@ Se vuoi una build solo **STR/END**, la migliore è Plate Armor + Pavise Shield +
 Il gioco non pubblica le formule di danno: i punteggi sono un modello ragionato, con le costanti in cima a `build_db.py`.
 
 - **Sopravvivenza** = Difesa × 1/(1 − Block/Parry) × 1/(1 − riduzione danni) × (1 + Resistenza/100)
-  × (1 + 0.5·Evasione/100) × (1 + 0.5·riduzione perforazione/100) × perk
+  × (1 + 0.5·Evasione/100) × (1 + 0.5·riduzione perforazione/100) × (1 + 0.25·riduzione danni critici/100)
+  × (1 + 0.15·riduzione danni ad area/100) × perk
   - Difesa = 75% media delle armature Blunt/Slash/Thrust (armatura + scudo) + 25% del tipo più debole
   - Resistenza = somma degli oggetti; perk *Heavy* +30%; *Notch* (Bouche + arma da mischia Thrust) +20%
-- **Danno** = Danno × attacchi/s (−10% con *Heavy*) × (1 + Precisione/100) × critico × perforazione armatura
-  × probabilità di area × raggio di esplosione (+25% per metro) × perk
+- **Danno** = Danno × attacchi/s (−10% con *Heavy*) × (1 + 0.5·Precisione/100) × critico × perforazione armatura
+  × probabilità di area × raggio di esplosione (+25% per metro) × ignora-parata × perk
+  - Critico = 1 + 0.5·probabilità/100 × (1 + danno critico/100)
+  - I perk che cambiano una statistica (Guarded, Fortified, Resistant +28%; Swift, Lucky Strike, Devastating, Steady
+    Aim, Iron Fortress, Durable) sono applicati alla statistica; gli altri sono moltiplicatori in `perks.py`.
 - **Doppia arma**: secondo il wiki nella mano sinistra vanno solo Stiletto, Parrying Dagger e Javelin. Il loro danno è
   stimato (colonna `offhand_dps`): i pugnali colpiscono a metà del ritmo dell'arma principale (il wiki non ne dà la
   velocità d'attacco), i 3 lanci del Javelin sono distribuiti su un minuto di battaglia (costanti in `build_db.py`).
