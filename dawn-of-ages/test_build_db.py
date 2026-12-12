@@ -1,69 +1,83 @@
-"""Tests for build_db.py (run: python3 -m pytest test_build_db.py)."""
+"""Tests for build_db.py and build_html.py (run: python3 -m pytest)."""
 import sqlite3
 
 import build_db as b
+import build_html
 
 SLOTS = b.load_items()
+COMBO_COUNT = 11 * (9 + 3) * 17 + 11 * 32
 
 
 def by_name(slot: str, name: str) -> dict:
     return next(i for i in SLOTS[slot] if i["name"] == name)
 
 
+def combo(armor: str, left: str | None, weapon: str, two_hand: bool = False) -> b.Combo:
+    left_item = b.EMPTY_HAND if left is None else next(
+        i for i in SLOTS["shield"] + SLOTS["offhand"] if i["name"] == left)
+    return b.Combo(by_name("armor", armor), left_item, by_name("weapon2h" if two_hand else "weapon", weapon))
+
+
 def test_loads_all_wiki_items():
-    counts = tuple(len(SLOTS[k]) for k in ("armor", "shield", "weapon", "weapon2h"))
-    assert counts == (3, 9, 17, 19)
+    counts = {k: len(v) for k, v in SLOTS.items()}
+    assert counts == {"armor": 11, "shield": 9, "offhand": 3, "weapon": 17, "weapon2h": 32}
+
+
+def test_bows_and_firearms_are_included():
+    subtypes = {i["subtype"] for i in SLOTS["weapon2h"]}
+    assert {"Arco", "Arma da fuoco", "Balestra", "Granata"} <= subtypes
 
 
 def test_every_combination_is_ranked_once():
     rows = b.score_all(SLOTS, mythic=False)
-    assert len(rows) == 3 * 9 * 17 + 3 * 19
+    assert len(rows) == COMBO_COUNT
     assert [r["rank"] for r in rows] == list(range(1, len(rows) + 1))
-    assert rows[0]["tank_score"] >= rows[-1]["tank_score"]
+    assert len({(r["armor"], r["shield"], r["weapon"]) for r in rows}) == COMBO_COUNT
+
+
+def test_required_attributes_is_union_of_items_in_fixed_order():
+    c = combo("Plate Armor", "Pavise Shield", "Cutlass")
+    assert b.required_attributes(c) == ["STR", "AGI", "END", "INT"]
+    assert b.item_attributes(c) == "Plate Armor: STR, END | Pavise Shield: STR, END | Cutlass: STR, AGI, INT"
 
 
 def test_plate_armor_survives_better_than_lamellar():
-    shield, weapon = by_name("shield", "Kite Shield"), by_name("weapon", "Mace")
-    plate = b.Combo(by_name("armor", "Plate Armor"), shield, weapon)
-    lamellar = b.Combo(by_name("armor", "Lamellar Armor"), shield, weapon)
-    assert b.survival(plate, mythic=False) > b.survival(lamellar, mythic=False)
+    assert b.survival(combo("Plate Armor", "Kite Shield", "Mace"), False) > \
+        b.survival(combo("Lamellar Armor", "Kite Shield", "Mace"), False)
 
 
 def test_bulwark_adds_block_only_in_mythic_mode():
-    combo = b.Combo(by_name("armor", "Plate Armor"), by_name("shield", "Pavise Shield"), by_name("weapon", "Mace"))
-    assert b.block_chance(combo, mythic=False) == 15
-    assert b.block_chance(combo, mythic=True) == 40
+    c = combo("Plate Armor", "Pavise Shield", "Mace")
+    assert (b.block_chance(c, mythic=False), b.block_chance(c, mythic=True)) == (15, 40)
 
 
-def test_notch_requires_thrust_weapon():
-    armor, bouche = by_name("armor", "Plate Armor"), by_name("shield", "Bouche Shield")
-    assert b.notch_active(b.Combo(armor, bouche, by_name("weapon", "Battle Spear")))
-    assert not b.notch_active(b.Combo(armor, bouche, by_name("weapon", "Mace")))
+def test_parry_of_off_hand_and_two_hand_weapons_counts_as_block():
+    assert b.block_chance(combo("Plate Armor", "Parrying Dagger", "Mace"), False) == 38
+    assert b.block_chance(combo("Plate Armor", None, "Claymore", two_hand=True), False) == 20
+
+
+def test_notch_requires_melee_thrust_weapon():
+    assert b.notch_active(combo("Plate Armor", "Bouche Shield", "Battle Spear"))
+    assert not b.notch_active(combo("Plate Armor", "Bouche Shield", "Mace"))
+
+
+def test_scores_are_percentages_of_best_combo():
+    rows = b.score_all(SLOTS, mythic=True)
+    assert max(r["survival_score"] for r in rows) == 100.0
+    assert max(r["offense_score"] for r in rows) == 100.0
+    assert all(0 <= r["survival_score"] <= 100 and 0 <= r["offense_score"] <= 100 for r in rows)
 
 
 def test_sqlite_contains_items_and_rankings(tmp_path):
-    rankings = {"combos_legendary": b.score_all(SLOTS, mythic=False)}
     path = tmp_path / "t.sqlite"
-    b.write_sqlite(path, SLOTS, rankings)
+    b.write_sqlite(path, SLOTS, {"combos_legendary": b.score_all(SLOTS, mythic=False)})
     with sqlite3.connect(path) as db:
-        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 48
-        assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == 516
+        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 72
+        assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == COMBO_COUNT
 
 
-def test_html_ranking_uses_mythic_perks():
-    import build_html
-
+def test_html_page_embeds_mythic_rows():
     rows = build_html.build_rows(SLOTS)
     page = build_html.render(rows, build_html.perk_glossary(SLOTS))
     assert "__DATA__" not in page and "__COUNT__" not in page
-    assert rows[0]["armor"] == "Plate Armor" and rows[0]["shield"] == "Pavise Shield"
-    assert "Bulwark" in rows[0]["mythic_perks"]
-
-
-def test_two_hand_weapons_have_no_shield_and_use_parry():
-    claymore = by_name("weapon2h", "Claymore")
-    combo = b.Combo(by_name("armor", "Plate Armor"), b.NO_SHIELD, claymore)
-    assert b.block_chance(combo, mythic=True) == claymore["stats"]["Parry Chance(%)"]
-    assert b.perks(combo, mythic=False) == ["Heavy", "Bleeding"]
-    rows = b.score_all(SLOTS, mythic=True)
-    assert sum(r["hands"] == "2 mani" for r in rows) == 3 * 19
+    assert rows[0]["shield"] == "Pavise Shield" and "Bulwark" in rows[0]["mythic_perks"]
