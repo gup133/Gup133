@@ -33,8 +33,8 @@ def mythic_perks_by_item(slots: dict[str, list[dict]]) -> dict[str, str | None]:
 def build_rows(slots: dict[str, list[dict]]) -> list[dict]:
     mythic = mythic_perks_by_item(slots)
     rows = build_db.score_all(slots, mythic=True)
-    return [{**row, "mythic_perks": [p for p in (mythic[row["armor"]], mythic[row["shield"]],
-                                                  mythic[row["weapon"]]) if p]}
+    return [{**row, "mythic_perks": [p for p in (mythic.get(row["armor"]), mythic.get(row["shield"]),
+                                                  mythic.get(row["weapon"])) if p]}
             for row in rows]
 
 

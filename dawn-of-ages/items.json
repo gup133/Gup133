@@ -1,6 +1,6 @@
 {
   "source": "https://dawn-of-ages.fandom.com/wiki/Item_List",
-  "note": "All stats are taken from the Epoch screen using Legendary items at level 5.9.",
+  "note": "All stats are taken from the Epoch screen using Legendary items at level 5.9. Two-hand sword and spear tables: the wiki header lacks columns present in the rows; 'Charge DMG(%)' was added (as in the one-hand tables) and the spear column the wiki does not name is kept as 'Unlabeled'.",
   "retrieved": "2026-12-12",
   "items": [
     {
@@ -808,6 +808,568 @@
         "Troop Reduction": -1,
         "Weight": 45,
         "Evolution": 10
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Rondel",
+      "category": "Sword",
+      "type": "Thrust",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "AGI",
+        "DEX",
+        "END"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 895,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 50,
+        "Range(M)": 0.8,
+        "Area Chance(%)": 0,
+        "Precision": 10,
+        "Evasion": 40,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 0,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 1,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Estoc",
+      "category": "Sword",
+      "type": "Thrust",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 996,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 28,
+        "Range(M)": 1.7,
+        "Area Chance(%)": 0,
+        "Precision": 18,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 10,
+        "Resistance": 0,
+        "Troop Reduction": -1,
+        "Weight": 11,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Longsword",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 862,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 37,
+        "Range(M)": 1.9,
+        "Area Chance(%)": 25,
+        "Precision": 20,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 10,
+        "Resistance": 0,
+        "Troop Reduction": -2,
+        "Weight": 12,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Executioner's Sword",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "INT",
+        "END"
+      ],
+      "perk": "No Mercy",
+      "perk_description": "Increases damage by +400% against stunned units.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 1256,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 25,
+        "Range(M)": 1.4,
+        "Area Chance(%)": 0,
+        "Precision": 28,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 12,
+        "Parry Chance(%)": 0,
+        "Resistance": 0,
+        "Troop Reduction": -3,
+        "Weight": 12,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Flamberge",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": "Killing Spree",
+      "mythic_perk_description": "Killing an enemy increases movement speed, attac speed and damage by 40% for next 2 attacks.",
+      "stats": {
+        "Damage": 1135,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 28,
+        "Range(M)": 1.8,
+        "Area Chance(%)": 0,
+        "Precision": 10,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 20,
+        "Resistance": 0,
+        "Troop Reduction": -2,
+        "Weight": 15,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Zweihander",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Crippling",
+      "perk_description": "A critical hit has a 60% chance to reduce the target's movement speed by -20% and attack speed by -20%.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 976,
+        "Charge DMG(%)": 10,
+        "Attack per Minute": 27,
+        "Range(M)": 1.9,
+        "Area Chance(%)": 20,
+        "Precision": 32,
+        "Evasion": 0,
+        "Crit DMG(%)": 15,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 25,
+        "Resistance": 0,
+        "Troop Reduction": -3,
+        "Weight": 19,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Claymore",
+      "category": "Sword",
+      "type": "Slash",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "INT",
+        "DEX"
+      ],
+      "perk": "Bleeding",
+      "perk_description": "A critical hit has a 70% chance to cause bleeding which deals 16% damage every second for 10 seconds.",
+      "mythic_perk": "Highland Momentum",
+      "mythic_perk_description": "Movement speed increased by 30% and +30% charge damage.",
+      "stats": {
+        "Damage": 1408,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 28,
+        "Range(M)": 1.4,
+        "Area Chance(%)": 0,
+        "Precision": 22,
+        "Evasion": 0,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 20,
+        "Resistance": 30,
+        "Troop Reduction": -3,
+        "Weight": 13,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Pole Hammer",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 1264,
+        "Attack per Minute": 23,
+        "Range(M)": 2.2,
+        "Precision": 14,
+        "Crit DMG(%)": 40,
+        "Crit Chance": 12,
+        "Parry Chance(%)": 0,
+        "Troop Reduction": -4,
+        "Weight": 23,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Bec De Corbin",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "DEX",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 979,
+        "Attack per Minute": 31,
+        "Range(M)": 1.6,
+        "Precision": 9,
+        "Crit DMG(%)": 10,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 10,
+        "Troop Reduction": -3,
+        "Weight": 10,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Lucerne Hammer",
+      "category": "Mace",
+      "type": "Blunt",
+      "epoch": "LMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Stun",
+      "perk_description": "A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 1108,
+        "Attack per Minute": 25,
+        "Range(M)": 2.2,
+        "Precision": 17,
+        "Crit DMG(%)": 0,
+        "Crit Chance": 0,
+        "Parry Chance(%)": 0,
+        "Troop Reduction": -2,
+        "Weight": 21,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Lunow Axe",
+      "category": "Axe",
+      "type": "Slash",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 1168,
+        "Armor Piercing(%)": 0,
+        "Attack per Minute": 25,
+        "Range(M)": 1.4,
+        "Area Chance(%)": 20,
+        "Precision": 22,
+        "Troop Reduction": -2,
+        "Weight": 10,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Bardiche",
+      "category": "Axe",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "END"
+      ],
+      "perk": "Bodkin Point",
+      "perk_description": "Armor Piercing +15%, but Turn Speed decreased by -30%.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 660,
+        "Armor Piercing(%)": 20,
+        "Attack per Minute": 39,
+        "Range(M)": 3.4,
+        "Area Chance(%)": 0,
+        "Precision": 3,
+        "Troop Reduction": -3,
+        "Weight": 10,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Pike",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "Dark Age",
+      "required_attributes": [
+        "AGI",
+        "INT",
+        "DEX"
+      ],
+      "perk": "Bodkin Point",
+      "perk_description": "Armor Piercing +15%, but Turn Speed decreased by -30%.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 402,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 40,
+        "Range(M)": 5,
+        "Area Chance(%)": 0,
+        "Precision": 10,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": 0,
+        "Weight": 10,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Guisarme",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Interference",
+      "perk_description": "A hit has a 35% chance to reduce the target's movement speed by -50% and attack speed by -50% for 0.9 seconds. 2s Cooldown.",
+      "mythic_perk": "Merciless",
+      "mythic_perk_description": "Precision and Damage against unshielded units increases by 30%.",
+      "stats": {
+        "Damage": 957,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 37,
+        "Range(M)": 3.2,
+        "Area Chance(%)": 0,
+        "Precision": 3,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": -4,
+        "Weight": 15,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Fauchard",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "EMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Dash",
+      "perk_description": "Charge Damage increased by 100% when attacking right after moving.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 706,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 36,
+        "Range(M)": 2.8,
+        "Area Chance(%)": 5,
+        "Precision": 11,
+        "Unlabeled": 10,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": -3,
+        "Weight": 14,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Halberd",
+      "category": "Spear",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Bodkin Point",
+      "perk_description": "Armor Piercing +15%, but Turn Speed decreased by -30%.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 736,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 36,
+        "Range(M)": 3,
+        "Area Chance(%)": 0,
+        "Precision": 11,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": -3,
+        "Weight": 15,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Military Fork",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "END"
+      ],
+      "perk": "Dash",
+      "perk_description": "Charge Damage increased by 100% when attacking right after moving.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 672,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 36,
+        "Range(M)": 3.2,
+        "Area Chance(%)": 0,
+        "Precision": 13,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": -2,
+        "Weight": 6,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Poleaxe",
+      "category": "Spear",
+      "type": "Slash",
+      "epoch": "HMA",
+      "required_attributes": [
+        "STR",
+        "AGI",
+        "DEX"
+      ],
+      "perk": "Armor Breaking",
+      "perk_description": "A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 660,
+        "Charge DMG(%)": 0,
+        "Attack per Minute": 39,
+        "Range(M)": 3.3,
+        "Area Chance(%)": 0,
+        "Precision": 11,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 0,
+        "Troop Reduction": -2,
+        "Weight": 18,
+        "Evolution": 11
+      }
+    },
+    {
+      "slot": "weapon2h",
+      "name": "Ahlspiess",
+      "category": "Spear",
+      "type": "Thrust",
+      "epoch": "LMA",
+      "required_attributes": [
+        "AGI",
+        "DEX",
+        "END"
+      ],
+      "perk": "Bodkin Point",
+      "perk_description": "Armor Piercing +15%, but Turn Speed decreased by -30%.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {
+        "Damage": 1020,
+        "Charge DMG(%)": 30,
+        "Attack per Minute": 25,
+        "Range(M)": 3.6,
+        "Area Chance(%)": 0,
+        "Precision": 30,
+        "Unlabeled": 0,
+        "Crit DMG(%)": 12,
+        "Troop Reduction": -2,
+        "Weight": 12,
+        "Evolution": 11
       }
     }
   ]

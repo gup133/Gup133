@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dawn of Ages – Classifica combo Tank (oggetti Mythic)</title>
+<title>Dawn of Ages – Classifica combo Tank (oggetti Mythic, una e due mani)</title>
 <style>
   :root {
     --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e2ddd3;
@@ -61,7 +61,8 @@
 <body>
 <header>
   <h1>Classifica combo Tank – tutti gli oggetti Mythic</h1>
-  <p class="sub">Armatura pesante + scudo + arma a una mano: __COUNT__ combinazioni, calcolate con il perk base <b>e</b>
+  <p class="sub">Armatura pesante + scudo + arma a una mano, oppure armatura pesante + arma a due mani (senza scudo):
+    __COUNT__ combinazioni, calcolate con il perk base <b>e</b>
     il perk extra Mythic di ogni oggetto, evidenziato in <span class="tag m">viola</span>. Clicca sulle intestazioni per ordinare;
     passa il mouse sui perk per leggerne la descrizione.</p>
 </header>
@@ -70,6 +71,7 @@
 
   <section class="controls" aria-label="Filtri">
     <label>Cerca <input id="q" type="search" placeholder="es. Pavise, Mace…"></label>
+    <label>Mani <select id="f-hands"><option value="">Tutte</option></select></label>
     <label>Armatura <select id="f-armor"><option value="">Tutte</option></select></label>
     <label>Scudo <select id="f-shield"><option value="">Tutti</option></select></label>
     <label>Classe scudo <select id="f-sclass"><option value="">Tutte</option></select></label>
@@ -90,7 +92,7 @@
         <th class="num" data-k="tank_score" data-t="n">Tank score</th>
         <th class="num" data-k="survival_score" data-t="n">Sopravv.</th>
         <th class="num" data-k="offense_score" data-t="n">Offesa</th>
-        <th class="num" data-k="block_pct" data-t="n">Block %</th>
+        <th class="num" data-k="block_pct" data-t="n" title="Parata dello scudo + parata (Parry) dell'arma">Block/Parry %</th>
         <th class="num" data-k="resistance" data-t="n">Resist.</th>
         <th class="num" data-k="blunt_armor" data-t="n">Arm. Blunt</th>
         <th class="num" data-k="slash_armor" data-t="n">Arm. Slash</th>
@@ -115,6 +117,9 @@
       Offesa = danno × attacchi/s × precisione × critico × perk. I perk condizionali hanno moltiplicatori stimati
       (es. <i>Bulwark</i> +25% block, <i>Missile Cover</i> +10% block, <i>Slow but Steady</i> ×1.25, <i>Rainproof</i> ×1.10,
       <i>Blood Armor</i> ×1.10, <i>Paralyze</i> ×1.06): vedi <code>build_db.py</code>.
+      Armi a due mani: niente scudo, la difesa è solo quella dell'armatura e al posto della parata dello scudo conta la
+      parata (Parry) dell'arma. Sono incluse spade, mazze, asce e lance a due mani; archi, armi da fuoco e stendardi
+      (supporto) sono esclusi perché non sono armi da tank.
       STR/END = quanti attributi richiesti dall'arma coincidono con quelli di armatura e scudo pesanti.</p>
   </footer>
 </main>
@@ -126,7 +131,7 @@
   const tbody = document.querySelector("#t tbody");
   const headers = [...document.querySelectorAll("#t th")];
   const $ = (id) => document.getElementById(id);
-  const filters = { armor: $("f-armor"), shield: $("f-shield"), shield_class: $("f-sclass"), weapon_class: $("f-wclass") };
+  const filters = { hands: $("f-hands"), armor: $("f-armor"), shield: $("f-shield"), shield_class: $("f-sclass"), weapon_class: $("f-wclass") };
   let sortKey = "rank", sortDir = 1;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -151,7 +156,7 @@
     const fitCls = isFullFit(r.str_end_fit) ? "fit-full" : "muted";
     return `<tr class="${r.rank <= 2 ? "top" : ""}">
       <td class="num">${r.rank}</td><td>${esc(r.armor)}</td>
-      <td>${esc(r.shield)} <span class="muted">(${esc(r.shield_class)})</span></td>
+      <td>${r.hands === "2 mani" ? '<span class="muted">— due mani</span>' : `${esc(r.shield)} <span class="muted">(${esc(r.shield_class)})</span>`}</td>
       <td>${esc(r.weapon)} <span class="muted">(${esc(r.weapon_class)})</span></td>
       <td class="num">${scoreCell(r.tank_score)}</td>
       <td class="num">${r.survival_score.toFixed(1)}</td><td class="num">${r.offense_score.toFixed(1)}</td>
@@ -190,14 +195,17 @@
   }));
   [$("q"), $("f-fit"), ...Object.values(filters)].forEach((el) => el.addEventListener("input", render));
 
-  const pickText = [
-    "Miglior punteggio complessivo: difesa altissima e buon danno.",
-    "Seconda scelta: massima sopravvivenza, meno danno.",
+  const best2h = rows.find((r) => r.hands === "2 mani");
+  const picks = [
+    [rows[0], "Tank 1"],
+    [rows[1], "Tank 2"],
+    [best2h, `Miglior tank a due mani · #${best2h.rank}`],
   ];
-  $("picks").innerHTML = rows.slice(0, 2).map((r, i) => `
-    <div class="pick"><h2>Tank ${i + 1} · score ${r.tank_score.toFixed(1)}</h2>
-      <div class="combo">${esc(r.armor)} + ${esc(r.shield)} + ${esc(r.weapon)}</div>
-      <div class="why">${pickText[i]} Block ${r.block_pct}% · Resistenza ${r.resistance} · DPS arma ${r.weapon_dps}</div>
+  $("picks").innerHTML = picks.map(([r, label]) => `
+    <div class="pick"><h2>${label} · score ${r.tank_score.toFixed(1)}</h2>
+      <div class="combo">${esc(r.armor)} + ${r.hands === "2 mani" ? "" : esc(r.shield) + " + "}${esc(r.weapon)}</div>
+      <div class="why">Sopravvivenza ${r.survival_score.toFixed(1)} · Offesa ${r.offense_score.toFixed(1)} ·
+        Block/Parry ${r.block_pct}% · Resistenza ${r.resistance} · DPS arma ${r.weapon_dps}</div>
       <div style="margin-top:6px">${perkTags(r)}</div></div>`).join("");
 
   render();

@@ -11,12 +11,13 @@ def by_name(slot: str, name: str) -> dict:
 
 
 def test_loads_all_wiki_items():
-    assert (len(SLOTS["armor"]), len(SLOTS["shield"]), len(SLOTS["weapon"])) == (3, 9, 17)
+    counts = tuple(len(SLOTS[k]) for k in ("armor", "shield", "weapon", "weapon2h"))
+    assert counts == (3, 9, 17, 19)
 
 
 def test_every_combination_is_ranked_once():
     rows = b.score_all(SLOTS, mythic=False)
-    assert len(rows) == 3 * 9 * 17
+    assert len(rows) == 3 * 9 * 17 + 3 * 19
     assert [r["rank"] for r in rows] == list(range(1, len(rows) + 1))
     assert rows[0]["tank_score"] >= rows[-1]["tank_score"]
 
@@ -45,8 +46,8 @@ def test_sqlite_contains_items_and_rankings(tmp_path):
     path = tmp_path / "t.sqlite"
     b.write_sqlite(path, SLOTS, rankings)
     with sqlite3.connect(path) as db:
-        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 29
-        assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == 459
+        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 48
+        assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == 516
 
 
 def test_html_ranking_uses_mythic_perks():
@@ -57,3 +58,12 @@ def test_html_ranking_uses_mythic_perks():
     assert "__DATA__" not in page and "__COUNT__" not in page
     assert rows[0]["armor"] == "Plate Armor" and rows[0]["shield"] == "Pavise Shield"
     assert "Bulwark" in rows[0]["mythic_perks"]
+
+
+def test_two_hand_weapons_have_no_shield_and_use_parry():
+    claymore = by_name("weapon2h", "Claymore")
+    combo = b.Combo(by_name("armor", "Plate Armor"), b.NO_SHIELD, claymore)
+    assert b.block_chance(combo, mythic=True) == claymore["stats"]["Parry Chance(%)"]
+    assert b.perks(combo, mythic=False) == ["Heavy", "Bleeding"]
+    rows = b.score_all(SLOTS, mythic=True)
+    assert sum(r["hands"] == "2 mani" for r in rows) == 3 * 19

@@ -1,5 +1,5 @@
-"""Build a ranked database of tank combos (heavy armor + shield + one-hand weapon)
-for Dawn of Ages, from the item stats in items.json.
+"""Build a ranked database of tank combos for Dawn of Ages, from the item stats in items.json:
+heavy armor + shield + one-hand weapon, and heavy armor + two-hand melee weapon (no shield).
 
 Usage:  python3 build_db.py
   -> writes tank_combos.sqlite, tank_combos_legendary.csv, tank_combos_mythic.csv
@@ -31,6 +31,10 @@ HEAVY_RESISTANCE = 1.30          # "Heavy" perk: +30% resistance
 HEAVY_ATTACK_SPEED = 0.90        # "Heavy" perk: -10% attack speed
 NOTCH_BONUS = 1.20               # Bouche "Notch": +20% precision & resistance with thrust weapon
 CRIT_VALUE = 0.5                 # 1% crit ~ 0.5% damage
+ARMOR_PIERCING_VALUE = 0.5       # 1% armor piercing ~ 0.5% damage
+
+# Two-hand weapons leave the off hand empty: this stands in for the shield.
+NO_SHIELD = {"name": "— (due mani)", "type": "Nessuno", "perk": None, "mythic_perk": None, "stats": {}}
 
 # Legendary perk effects, expressed as multipliers (rough, documented estimates).
 SURVIVAL_PERKS = {
@@ -40,6 +44,8 @@ SURVIVAL_PERKS = {
 OFFENSE_PERKS = {
     "Stun": 1.10, "Anti Shield": 1.08, "Armor Breaking": 1.08, "Bleeding": 1.08,
     "Sword Dance": 1.08, "Dash": 1.03, "Counter Attack": 1.03,
+    "Crippling": 1.08, "Bodkin Point": 1.08, "Interference": 1.08,
+    "No Mercy": 1.0,              # +400% only vs stunned units: needs another stun source
 }
 # Mythic (extra) perk effects.
 MYTHIC_BLOCK_BONUS = {"Bulwark": 25, "Missile Cover": 10}
@@ -51,6 +57,7 @@ MYTHIC_SURVIVAL = {
 }
 MYTHIC_OFFENSE = {
     "Paralyze": 1.06, "Bong Bong": 1.05, "Reckless Swing": 1.04, "Shield Rush": 1.04,
+    "Killing Spree": 1.08, "Highland Momentum": 1.04, "Merciless": 1.10,
 }
 
 
@@ -67,11 +74,11 @@ class Combo:
 
 def load_items(path: Path = HERE / "items.json") -> dict[str, list[dict]]:
     data = json.loads(path.read_text(encoding="utf-8"))
-    slots: dict[str, list[dict]] = {"armor": [], "shield": [], "weapon": []}
+    slots: dict[str, list[dict]] = {"armor": [], "shield": [], "weapon": [], "weapon2h": []}
     for item in data["items"]:
         slots[item["slot"]].append(item)
     if not all(slots.values()):
-        raise ValueError("items.json must contain armors, shields and weapons")
+        raise ValueError("items.json must contain armors, shields, one-hand and two-hand weapons")
     return slots
 
 
@@ -85,7 +92,7 @@ def total(combo: Combo, key: str) -> float:
 
 
 def perks(combo: Combo, mythic: bool) -> list[str]:
-    names = [i["perk"] for i in combo.items]
+    names = [i["perk"] for i in combo.items if i["perk"]]
     if mythic:
         names += [i["mythic_perk"] for i in combo.items if i["mythic_perk"]]
     return names
@@ -105,7 +112,7 @@ def resistance(combo: Combo) -> float:
 
 
 def block_chance(combo: Combo, mythic: bool) -> float:
-    block = stat(combo.shield, "Block Chance(%)")
+    block = stat(combo.shield, "Block Chance(%)") + stat(combo.weapon, "Parry Chance(%)")
     if mythic:
         block += MYTHIC_BLOCK_BONUS.get(combo.shield["mythic_perk"] or "", 0)
     return block
@@ -139,6 +146,7 @@ def offense(combo: Combo, mythic: bool) -> float:
     value = stat(weapon, "Damage") * attacks_per_second
     value *= (1 + precision / 100) * (NOTCH_BONUS if notch_active(combo) else 1)
     value *= 1 + CRIT_VALUE * total(combo, "Crit Chance") / 100
+    value *= 1 + ARMOR_PIERCING_VALUE * stat(weapon, "Armor Piercing(%)") / 100
     if combo.shield["perk"] == "Deflect":
         value *= 1 + 0.5 * block_chance(combo, mythic) / 100
     for name in perks(combo, mythic):
@@ -156,6 +164,7 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
     blunt, slash, thrust = armor_by_type(combo)
     return {
         "armor": combo.armor["name"], "shield": combo.shield["name"], "shield_class": combo.shield["type"],
+        "hands": "2 mani" if combo.shield is NO_SHIELD else "1 mano + scudo",
         "weapon": combo.weapon["name"], "weapon_class": combo.weapon["category"],
         "damage_type": combo.weapon["type"],
         "tank_score": round(SURVIVAL_WEIGHT * surv_n + OFFENSE_WEIGHT * off_n, 1),
@@ -171,6 +180,7 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
 
 def score_all(slots: dict[str, list[dict]], mythic: bool) -> list[dict]:
     combos = [Combo(*c) for c in itertools.product(slots["armor"], slots["shield"], slots["weapon"])]
+    combos += [Combo(a, NO_SHIELD, w) for a, w in itertools.product(slots["armor"], slots["weapon2h"])]
     raw = [(c, survival(c, mythic), offense(c, mythic)) for c in combos]
     best_surv = max(r[1] for r in raw)
     best_off = max(r[2] for r in raw)
