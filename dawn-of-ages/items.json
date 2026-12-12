@@ -1,6 +1,6 @@
 {
   "source": "https://dawn-of-ages.fandom.com/wiki/Item_List",
-  "note": "All stats are taken from the Epoch screen using Legendary items at level 5.9. Two-hand sword and spear tables: the wiki header lacks columns present in the rows; 'Charge DMG(%)' was added (as in the one-hand tables) and the spear column the wiki does not name is kept as 'Unlabeled'. The wiki lists no stats for unique/commander items.",
+  "note": "All stats are taken from the Epoch screen using Legendary items at level 5.9. Two-hand sword and spear tables: the wiki header lacks columns present in the rows; 'Charge DMG(%)' was added (as in the one-hand tables) and the spear column the wiki does not name is kept as 'Unlabeled'. Support items: the rows do not match the header, so only their perks and attributes are kept. The wiki lists no stats for unique/commander items.",
   "retrieved": "2026-12-12",
   "items": [
     {
@@ -1485,6 +1485,110 @@
         "Weight": 4,
         "Evolution": 10
       }
+    },
+    {
+      "slot": "support",
+      "name": "War Drum",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "Viking Age",
+      "subtype": "Support",
+      "required_attributes": [
+        "INT",
+        "DEX",
+        "END"
+      ],
+      "perk": "Combat Mode",
+      "perk_description": "Movement speed increased by 200% after hitting an enemy.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {}
+    },
+    {
+      "slot": "support",
+      "name": "Thurible",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "Viking Age",
+      "subtype": "Support",
+      "required_attributes": [
+        "INT",
+        "DEX"
+      ],
+      "perk": "Combat Mode",
+      "perk_description": "Movement speed increased by 200% after hitting an enemy.",
+      "mythic_perk": "Strong Believe",
+      "mythic_perk_description": "Resistance increased by 30% and +10% armor piercing reduction to all allied units in a 5m radius at the beginning of the battle. Max stack:1",
+      "stats": {}
+    },
+    {
+      "slot": "support",
+      "name": "Plague Doctor Cane",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "EMA",
+      "subtype": "Support",
+      "required_attributes": [
+        "STR",
+        "INT",
+        "DEX"
+      ],
+      "perk": "Antidote",
+      "perk_description": "Remove poison effect when healing a soldier and adds croppling poison to all enemies in the healing range. Cripp;ing poison reduces movement and attack speed by 30% and apply 5% poison damage. First heal is done at the battle start. Max stack: 1.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {}
+    },
+    {
+      "slot": "support",
+      "name": "Banner of Conquest",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "HMA(?)",
+      "subtype": "Support",
+      "required_attributes": [
+        "STR",
+        "INT"
+      ],
+      "perk": "Last Stand",
+      "perk_description": "When the Flag bearer dies, attack and movement speed are increased by 25% for all allied units in an 8m radius around the Banner for 6s.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {}
+    },
+    {
+      "slot": "support",
+      "name": "Banner of Resilience",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "HMA(?)",
+      "subtype": "Support",
+      "required_attributes": [
+        "AGI",
+        "INT"
+      ],
+      "perk": "Guardians Will",
+      "perk_description": "When the Flag bearer dies, damage reduction is increased by 25% for all allied units in an 8m radius around the Banner for 6s.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {}
+    },
+    {
+      "slot": "support",
+      "name": "Banner of Vigilance",
+      "category": "Support",
+      "type": "Blunt",
+      "epoch": "HMA(?)",
+      "subtype": "Support",
+      "required_attributes": [
+        "INT",
+        "DEX"
+      ],
+      "perk": "Sanctified Ground",
+      "perk_description": "When the Flag bearer dies, cleanses all temporary perk debuffs and adds 50% fire and poison resistance to allied units within 8m for 6s.",
+      "mythic_perk": null,
+      "mythic_perk_description": null,
+      "stats": {}
     },
     {
       "slot": "offhand",

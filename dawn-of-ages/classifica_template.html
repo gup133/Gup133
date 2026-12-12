@@ -75,7 +75,7 @@
 <body>
 <header>
   <h1>Dawn of Ages – Database combo, tutti gli oggetti Mythic</h1>
-  <p class="sub">__COUNT__ combinazioni: armatura (leggera, media, pesante) + mano sinistra (scudo, pugnale o giavellotto)
+  <p class="sub">__COUNT__ combinazioni: armatura (leggera, media, pesante) + mano sinistra (scudo, oppure seconda arma: Stiletto, Parrying Dagger, Javelin = <b>doppia arma</b>)
     + arma a una mano, oppure armatura + arma a due mani (mischia, archi, balestre, armi da fuoco, granate).
     Ogni oggetto ha il perk base e il perk extra Mythic (<span class="tag m">viola</span>).
     <b>Sopravvivenza %</b> e <b>Danno %</b> sono relativi alla combo migliore: usa il cursore per bilanciarli.</p>
@@ -138,6 +138,7 @@
         <th class="num" data-k="evasion" data-t="n">Evas.</th>
         <th class="num" data-k="precision" data-t="n">Prec.</th>
         <th class="num" data-k="weapon_dps" data-t="n">DPS arma</th>
+        <th class="num" data-k="offhand_dps" data-t="n" title="Danno al secondo stimato dell'arma nella mano sinistra (doppia arma)">DPS sinistra</th>
         <th class="num" data-k="range_m" data-t="n">Gittata (m)</th>
         <th class="num" data-k="weight" data-t="n">Peso</th>
         <th data-k="perks">Perk</th>
@@ -155,8 +156,10 @@
       critico × perforazione × area/raggio di esplosione × perk, in % della combo migliore. <b>Punteggio</b> = peso scelto
       col cursore × Sopravvivenza % + il resto × Danno %. Sono stime: i moltiplicatori dei perk sono in <code>perks.py</code>.</p>
     <p>Le armi a distanza fanno meno danni al secondo ma colpiscono da lontano (vedi Gittata): per confrontarle attiva
-      <i>Percentuali relative alle combo filtrate</i> e filtra Ruolo = Distanza. Il danno delle armi della mano sinistra
-      (pugnali, giavellotto) non è conteggiato, solo le loro statistiche e i perk.</p>
+      <i>Percentuali relative alle combo filtrate</i> e filtra Ruolo = Distanza. <b>Doppia arma:</b> il wiki
+      ammette nella mano sinistra solo Stiletto, Parrying Dagger e Javelin. Il loro danno è stimato: i pugnali colpiscono
+      a metà del ritmo dell'arma principale (il wiki non ne dà la velocità), i 3 lanci del Javelin sono distribuiti su un
+      minuto di battaglia.</p>
   </footer>
 </main>
 
@@ -228,7 +231,7 @@
       <td>${attrTags(r)}</td>
       <td class="num">${r.block_pct}</td><td class="num">${r.resistance}</td>
       <td class="num">${r.blunt_armor}</td><td class="num">${r.slash_armor}</td><td class="num">${r.thrust_armor}</td>
-      <td class="num">${r.evasion}</td><td class="num">${r.precision}</td><td class="num">${r.weapon_dps}</td>
+      <td class="num">${r.evasion}</td><td class="num">${r.precision}</td><td class="num">${r.weapon_dps}</td><td class="num">${r.offhand_dps || "—"}</td>
       <td class="num">${r.range_m}</td><td class="num">${r.weight}</td><td>${perkTags(r)}</td></tr>`;
   }
 

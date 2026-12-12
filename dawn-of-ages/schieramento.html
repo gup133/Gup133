@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn of Ages – Schieramento con sinergie tra combo</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e2ddd3;
+    --accent: #8a5a12; --accent-soft: #f3e7d2; --surv: #3f7fb5; --dmg: #c0563a;
+    --l1: #8a5a12; --l2: #2f6f6a; --l3: #7a3fb0; --sup: #2f7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a; --panel: #201f24; --ink: #ece9e3; --muted: #a39d92; --line: #34323a;
+      --accent: #e0b062; --accent-soft: #3a2f1d; --surv: #6fa8dc; --dmg: #e0866d;
+      --l1: #e0b062; --l2: #6cc3bb; --l3: #c79cf0; --sup: #6cc392;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  h2 { margin: 36px 0 12px; font-size: 18px; }
+  h3 { margin: 0; font-size: 15px; }
+  .sub { color: var(--muted); max-width: 860px; margin: 0; }
+  a { color: inherit; }
+  .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 20px; }
+  .enemy { text-align: center; font-weight: 700; letter-spacing: .2em; color: var(--dmg); padding: 6px; border: 1px dashed var(--dmg);
+           border-radius: 8px; margin-bottom: 14px; font-size: 12px; }
+  .row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rowlbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .token { display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 14px; border-radius: 999px;
+           border: 2px solid currentColor; background: var(--bg); font-weight: 600; transition: transform .15s; }
+  .token:hover, .token:focus-visible { transform: translateY(-2px); }
+  .token b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--panel); background: var(--c); }
+  .l1 { --c: var(--l1); } .l2 { --c: var(--l2); } .l3 { --c: var(--l3); } .sup { --c: var(--sup); }
+  .l1, .l2, .l3, .sup { color: var(--c); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .unit, .syn, .var { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; scroll-margin-top: 16px; }
+  .unit:target { outline: 2px solid var(--accent); }
+  .unit header { display: flex; gap: 10px; align-items: center; }
+  .uid { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; font-weight: 700; flex: none; }
+  #u-S .uid { color: var(--sup); }
+  .combo { color: var(--muted); font-size: 13px; }
+  .unit p, .syn p, .var p { margin: 8px 0; }
+  .stats { display: flex; gap: 16px; font-size: 13px; margin: 6px 0; }
+  .pct { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+  .track { width: 60px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; display: inline-block; }
+  .fill { display: block; height: 100%; }
+  .surv .fill { background: var(--surv); } .dmg .fill { background: var(--dmg); }
+  .meta { font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+  .attr { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 4px; border-radius: 4px; border: 1px solid var(--line);
+          margin-left: 3px; color: var(--ink); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: var(--accent-soft);
+         color: var(--accent); margin: 2px 3px 0 0; cursor: help; }
+  .syn h3 { display: flex; gap: 8px; align-items: center; }
+  .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--panel); font-size: 12px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin-top: 6px; }
+  .flow a { text-decoration: none; border-bottom: 1px dotted var(--muted); }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .matrix { border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+  .matrix th, .matrix td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; font-variant-numeric: tabular-nums; }
+  .matrix thead th { font-size: 12px; color: var(--muted); }
+  .matrix td.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .swap { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; color: var(--muted); }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Schieramento con sinergie tra combo</h1>
+  <p class="sub">Un esercito di 9 unità costruito attorno ai due tank: ogni combo è scelta per quello che fa agli altri,
+    non solo per i suoi numeri. Tutti gli oggetti sono considerati Mythic. Clicca un'unità per vederne la scheda;
+    passa il mouse sui perk per leggerli.</p>
+
+  <section class="board" aria-label="Schieramento">
+<div class="enemy">▲ NEMICO ▲</div>
+<div class="row"><span class="rowlbl">Prima linea</span><div class="tokens"><a class="token l1" href="#u-A"><b>A</b>Muro</a><a class="token l1" href="#u-B"><b>B</b>Scudo anti-tiro</a></div></div>
+<div class="row"><span class="rowlbl">Seconda linea</span><div class="tokens"><a class="token l2" href="#u-C"><b>C</b>Martello</a><a class="token l2" href="#u-D"><b>D</b>Boia</a><a class="token l2" href="#u-E"><b>E</b>Spaccacorazze</a><a class="token l2 sup" href="#u-S"><b>S</b>Cappellano</a></div></div>
+<div class="row"><span class="rowlbl">Terza linea – tiratori</span><div class="tokens"><a class="token l3" href="#u-F"><b>F</b>Granatiere</a><a class="token l3" href="#u-G"><b>G</b>Arciere</a><a class="token l3" href="#u-H"><b>H</b>Balestriere</a></div></div>
+  </section>
+
+  <h2>Le sinergie</h2>
+  <div class="grid">
+<article class="syn">
+  <h3><span class="num">1</span>Catena Stun → No Mercy</h3>
+  <div class="flow"><span><a href="#u-A">A Muro</a>, <a href="#u-B">B Scudo anti-tiro</a>, <a href="#u-C">C Martello</a>, <a href="#u-H">H Balestriere</a></span><span class="arrow">→</span><span><a href="#u-D">D Boia</a></span></div>
+  <p>Muro e Scudo anti-tiro stordiscono con i critici della mazza, il Martello dalla seconda linea, il Balestriere da lontano. Ogni nemico stordito subisce +400% dal Boia e perde il 100% di evasione, quindi lo colpiscono tutti.</p><div><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Arbalest] Every critical hit stuns the enemy for 2 seconds.">Disruption</span><span class="tag" title="Increases damage by +400% against stunned units.">No Mercy</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">2</span>Fuoco → Signal Color</h3>
+  <div class="flow"><span><a href="#u-F">F Granatiere</a></span><span class="arrow">→</span><span><a href="#u-G">G Arciere</a></span></div>
+  <p>Il Granatiere incendia i bersagli (Saboteur, Fragmentation): l&#x27;Arciere contro nemici in fiamme ha precisione raddoppiata e +25% di danno. Il loro ruolo è proprio lavorare sullo stesso gruppo nemico.</p><div><span class="tag" title="Reduces armor of light and medium armored enemies critically hit by -12% and applies burning for 3s.">Saboteur</span><span class="tag" title="[Mythic – Firecracker] Creates 3 fragments on impact each detonating shortly after with 3m offset and 80% of the original damage and 60% radius.">Fragmentation</span><span class="tag" title="[Mythic – Recurve Bow] Precision increased by 100% and damage increased by 25% against wounded or burning enemies.">Signal Color</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">3</span>Armature rotte</h3>
+  <div class="flow"><span><a href="#u-E">E Spaccacorazze</a>, <a href="#u-F">F Granatiere</a></span><span class="arrow">→</span><span><a href="#u-C">C Martello</a>, <a href="#u-D">D Boia</a>, <a href="#u-G">G Arciere</a>, <a href="#u-H">H Balestriere</a></span></div>
+  <p>Armor Breaking (Spaccacorazze, si accumula) e Saboteur (Granatiere, solo su fanteria leggera e media) tolgono armatura ai nemici: tutti i danni del gruppo crescono, soprattutto quelli dei colpi lenti e pesanti.</p><div><span class="tag" title="A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.">Armor Breaking</span><span class="tag" title="Reduces armor of light and medium armored enemies critically hit by -12% and applies burning for 3s.">Saboteur</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">4</span>Uccisioni → difesa dei tank</h3>
+  <div class="flow"><span><a href="#u-D">D Boia</a>, <a href="#u-E">E Spaccacorazze</a>, <a href="#u-F">F Granatiere</a>, <a href="#u-G">G Arciere</a></span><span class="arrow">→</span><span><a href="#u-A">A Muro</a></span></div>
+  <p>Più nemici muoiono vicino al Muro, più dura: Blood Armor dà +20% di riduzione danni per 15 s dopo ogni uccisione (fino a 2 volte). È qui che Coat of Plates + Firecracker fa lavorare meglio un tank: non lo protegge direttamente, ma accelera le uccisioni davanti alla Plate Armor.</p><div><span class="tag" title="[Mythic – Plate Armor] Reduces damage by +20% for 15s after killing an enemy. Twice Stackable.">Blood Armor</span><span class="tag" title="Has 50% chance to increase resistance by 25% for 9s after killing a target. Max stack: 2.">Adrenaline Rush</span><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">5</span>Cura e resistenza</h3>
+  <div class="flow"><span><a href="#u-S">S Cappellano</a></span><span class="arrow">→</span><span><a href="#u-A">A Muro</a>, <a href="#u-B">B Scudo anti-tiro</a></span></div>
+  <p>Il Cappellano tiene in piedi i due tank e, a inizio scontro, alza la loro resistenza del 30%: è il momento dell&#x27;impatto, quando la prima linea subisce di più. Quick Support riduce del 20% il tempo di ricarica delle cure.</p><div><span class="tag" title="[Mythic – Thurible] Resistance increased by 30% and +10% armor piercing reduction to all allied units in a 5m radius at the beginning of the battle. Max stack:1">Strong Believe</span><span class="tag" title="Movement speed increased by 200% after hitting an enemy.">Combat Mode</span><span class="tag" title="Support cooldown is reduced by 20%.">Quick Support</span><span class="tag" title="[Mythic – Plague Doctor Armor] Has 75% chance to remove bleeding and burning effects when healing a soldier.">Bandage</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">6</span>Controllo del fronte</h3>
+  <div class="flow"><span><a href="#u-A">A Muro</a>, <a href="#u-B">B Scudo anti-tiro</a>, <a href="#u-C">C Martello</a></span><span class="arrow">→</span><span><a href="#u-F">F Granatiere</a>, <a href="#u-G">G Arciere</a>, <a href="#u-H">H Balestriere</a></span></div>
+  <p>Paralyze (−25% velocità d&#x27;attacco, movimento ed evasione) e gli stordimenti bloccano i nemici sui tank: i tiratori della terza linea restano al sicuro e sparano su bersagli fermi.</p><div><span class="tag" title="[Mythic – Mace] After a critical hit the attack speed, move speed and evasion is reduced by -25% for 8 seconds. 8s cooldown.">Paralyze</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span></div>
+</article>
+<article class="syn">
+  <h3><span class="num">7</span>Riparo dai tiratori</h3>
+  <div class="flow"><span><a href="#u-B">B Scudo anti-tiro</a></span><span class="arrow">→</span><span><a href="#u-E">E Spaccacorazze</a>, <a href="#u-F">F Granatiere</a>, <a href="#u-G">G Arciere</a></span></div>
+  <p>Lo Scudo anti-tiro assorbe i tiri da quel lato (Rainproof, 40% di parata): dietro di lui stanno le unità meno corazzate della seconda e terza linea.</p><div><span class="tag" title="[Mythic – Almain Rivet] 30% Damage reduction against ranged attacks.">Rainproof</span><span class="tag" title="[Mythic – Pavise Shield] Block chance +25%.">Bulwark</span></div>
+</article>
+  </div>
+
+  <h2>Le unità</h2>
+  <div class="grid">
+<article class="unit" id="u-A">
+  <header><span class="uid l1">A</span><div><h3>Muro</h3>
+  <div class="combo">Plate Armor + Pavise Shield + Morning Star</div></div></header>
+  <p>Tank principale al centro. Regge la carica (40% di parata con Bulwark) e con lo Stun apre la strada al Boia.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:91.9%"></span></span>92%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:40.8%"></span></span>41%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">END</span><span class="muted"> · portata 1.1 m</span></div>
+  <div><span class="tag" title="Resistance increased by 30%, but Attack Speed reduced by -10%.">Heavy</span><span class="tag" title="Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.">Tanky</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Plate Armor] Reduces damage by +20% for 15s after killing an enemy. Twice Stackable.">Blood Armor</span><span class="tag" title="[Mythic – Pavise Shield] Block chance +25%.">Bulwark</span></div>
+</article>
+<article class="unit" id="u-B">
+  <header><span class="uid l1">B</span><div><h3>Scudo anti-tiro</h3>
+  <div class="combo">Almain Rivet + Pavise Shield + Mace</div></div></header>
+  <p>Secondo tank, sul lato esposto ai tiratori nemici: Rainproof toglie il 30% dei danni a distanza. Paralyze rallenta chi lo attacca.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:76.1%"></span></span>76%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:32.5%"></span></span>32%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">END</span><span class="muted"> · portata 1.1 m</span></div>
+  <div><span class="tag" title="Resistance increased by 30%, but Attack Speed reduced by -10%.">Heavy</span><span class="tag" title="Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.">Tanky</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Almain Rivet] 30% Damage reduction against ranged attacks.">Rainproof</span><span class="tag" title="[Mythic – Pavise Shield] Block chance +25%.">Bulwark</span><span class="tag" title="[Mythic – Mace] After a critical hit the attack speed, move speed and evasion is reduced by -25% for 8 seconds. 8s cooldown.">Paralyze</span></div>
+</article>
+<article class="unit" id="u-C">
+  <header><span class="uid l2">C</span><div><h3>Martello</h3>
+  <div class="combo">Chain Mail + Pole Hammer</div></div></header>
+  <p>Dietro i tank: con 2,2 m di portata colpisce sopra la prima linea e stordisce (Stun) i nemici agganciati ai tank.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:22.8%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:50.8%"></span></span>51%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">END</span><span class="muted"> · portata 2.2 m</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Chain Mail] Increases permanent damage reduction by +50% against area damage.">Shatterproof</span></div>
+</article>
+<article class="unit" id="u-D">
+  <header><span class="uid l2">D</span><div><h3>Boia</h3>
+  <div class="combo">Chain Mail + Executioner&#x27;s Sword</div></div></header>
+  <p>Sul fianco del Muro. No Mercy: +400% di danno contro i nemici storditi da Muro, Scudo anti-tiro, Martello e Balestriere.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:22.8%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:56.0%"></span></span>56%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">END</span><span class="attr">INT</span><span class="muted"> · portata 1.4 m</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="Increases damage by +400% against stunned units.">No Mercy</span><span class="tag" title="[Mythic – Chain Mail] Increases permanent damage reduction by +50% against area damage.">Shatterproof</span></div>
+</article>
+<article class="unit" id="u-E">
+  <header><span class="uid l2">E</span><div><h3>Spaccacorazze</h3>
+  <div class="combo">Scale Armor + Poleaxe</div></div></header>
+  <p>Dietro lo Scudo anti-tiro: 3,3 m di portata, Armor Breaking abbassa l&#x27;armatura dei nemici del 12% a ogni stack.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:23.0%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:39.8%"></span></span>40%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">END</span><span class="attr">DEX</span><span class="muted"> · portata 3.3 m</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A critical hit has a 40% chance to reduce the armor of the target by -12%. Stacking.">Armor Breaking</span></div>
+</article>
+<article class="unit" id="u-F">
+  <header><span class="uid l3">F</span><div><h3>Granatiere</h3>
+  <div class="combo">Coat of Plates + Firecracker</div></div></header>
+  <p>Il più vicino alla mischia tra i tiratori (12 m), grazie a un&#x27;armatura media robusta. Saboteur incendia e toglie il 12% di armatura a fanteria leggera e media: accende il bersaglio per l&#x27;Arciere.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:28.3%"></span></span>28%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:21.1%"></span></span>21%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">INT</span><span class="attr">DEX</span><span class="muted"> · portata 12 m</span></div>
+  <div><span class="tag" title="Has 50% chance to increase resistance by 25% for 9s after killing a target. Max stack: 2.">Adrenaline Rush</span><span class="tag" title="Reduces armor of light and medium armored enemies critically hit by -12% and applies burning for 3s.">Saboteur</span><span class="tag" title="[Mythic – Firecracker] Creates 3 fragments on impact each detonating shortly after with 3m offset and 80% of the original damage and 60% radius.">Fragmentation</span></div>
+</article>
+<article class="unit" id="u-G">
+  <header><span class="uid l3">G</span><div><h3>Arciere</h3>
+  <div class="combo">Chain Mail + Recurve Bow</div></div></header>
+  <p>Signal Color: +100% precisione e +25% danno contro nemici feriti o in fiamme, cioè quelli colpiti dal Granatiere.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:22.8%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:21.3%"></span></span>21%</span></span></div>
+  <div class="meta">Attributi <span class="attr">AGI</span><span class="attr">END</span><span class="attr">INT</span><span class="attr">DEX</span><span class="muted"> · portata 20 m</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A succesfull hit has a 50% chance to increase precision by 40% for the next attack.">Calibration</span><span class="tag" title="[Mythic – Chain Mail] Increases permanent damage reduction by +50% against area damage.">Shatterproof</span><span class="tag" title="[Mythic – Recurve Bow] Precision increased by 100% and damage increased by 25% against wounded or burning enemies.">Signal Color</span></div>
+</article>
+<article class="unit" id="u-H">
+  <header><span class="uid l3">H</span><div><h3>Balestriere</h3>
+  <div class="combo">Chain Mail + Arbalest</div></div></header>
+  <p>Disruption: ogni critico stordisce per 2 s, anche da 18 m. Fornisce bersagli storditi al Boia.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:22.8%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:17.3%"></span></span>17%</span></span></div>
+  <div class="meta">Attributi <span class="attr">AGI</span><span class="attr">END</span><span class="attr">INT</span><span class="attr">DEX</span><span class="muted"> · portata 18 m</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A succesfull hit has a 50% chance to increase precision by 40% for the next attack.">Calibration</span><span class="tag" title="[Mythic – Chain Mail] Increases permanent damage reduction by +50% against area damage.">Shatterproof</span><span class="tag" title="[Mythic – Arbalest] Every critical hit stuns the enemy for 2 seconds.">Disruption</span></div>
+</article>
+<article class="unit" id="u-S">
+  <header><span class="uid l2">S</span><div><h3>Cappellano</h3>
+  <div class="combo">Plague Doctor Armor + Thurible</div></div></header>
+  <p>Al centro, entro 5 m dai tank. Strong Believe (Mythic): +30% resistenza e +10% riduzione della perforazione agli alleati vicini a inizio battaglia. Cura i tank; con Bandage toglie sanguinamento e fuoco ai feriti.</p>
+  <div class="stats"><span>Sopravv. <span class="muted">—</span></span><span>Danno <span class="muted">—</span></span></div>
+  <div class="meta">Attributi <span class="attr">INT</span><span class="attr">DEX</span><span class="muted"></span></div>
+  <div><span class="tag" title="Support cooldown is reduced by 20%.">Quick Support</span><span class="tag" title="Movement speed increased by 200% after hitting an enemy.">Combat Mode</span><span class="tag" title="[Mythic – Plague Doctor Armor] Has 75% chance to remove bleeding and burning effects when healing a soldier.">Bandage</span><span class="tag" title="[Mythic – Thurible] Resistance increased by 30% and +10% armor piercing reduction to all allied units in a 5m radius at the beginning of the battle. Max stack:1">Strong Believe</span></div>
+</article>
+  </div>
+
+  <h2>Chi aiuta chi</h2>
+  <p class="sub" style="margin-bottom:10px">Ogni numero è una sinergia della sezione sopra: la riga è l'unità che aiuta, la colonna quella aiutata.</p>
+<table class="matrix"><thead><tr><th>aiuta ↓ · aiutato →</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>S</th></tr></thead><tbody><tr><th>A</th><td class="">—</td><td class=""></td><td class=""></td><td class="on">1</td><td class=""></td><td class="on">6</td><td class="on">6</td><td class="on">6</td><td class=""></td></tr><tr><th>B</th><td class=""></td><td class="">—</td><td class=""></td><td class="on">1</td><td class="on">7</td><td class="on">6·7</td><td class="on">6·7</td><td class="on">6</td><td class=""></td></tr><tr><th>C</th><td class=""></td><td class=""></td><td class="">—</td><td class="on">1</td><td class=""></td><td class="on">6</td><td class="on">6</td><td class="on">6</td><td class=""></td></tr><tr><th>D</th><td class="on">4</td><td class=""></td><td class=""></td><td class="">—</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>E</th><td class="on">4</td><td class=""></td><td class="on">3</td><td class="on">3</td><td class="">—</td><td class=""></td><td class="on">3</td><td class="on">3</td><td class=""></td></tr><tr><th>F</th><td class="on">4</td><td class=""></td><td class="on">3</td><td class="on">3</td><td class=""></td><td class="">—</td><td class="on">2·3</td><td class="on">3</td><td class=""></td></tr><tr><th>G</th><td class="on">4</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="">—</td><td class=""></td><td class=""></td></tr><tr><th>H</th><td class=""></td><td class=""></td><td class=""></td><td class="on">1</td><td class=""></td><td class=""></td><td class=""></td><td class="">—</td><td class=""></td></tr><tr><th>S</th><td class="on">5</td><td class="on">5</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="">—</td></tr></tbody></table>
+
+  <h2>Varianti</h2>
+  <div class="grid">
+<article class="var"><h3>Contro eserciti con molti tiratori</h3><div class="swap">Granatiere → Granatiere stordente</div>
+  <div class="combo">Chain Mail + Explosive Grenade</div><p>Concussion: −50% precisione e −80% movimento ai nemici colpiti dai critici. Riduce i colpi che arrivano ai tank.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:23.7%"></span></span>24%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:20.3%"></span></span>20%</span></span></div>
+  <div class="meta">Attributi <span class="attr">AGI</span><span class="attr">END</span><span class="attr">INT</span><span class="attr">DEX</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A critical hit has a 60% chance to reduce the target&#x27;s movement speed by -80% and precision by -50% for 3.5s.">Concussion</span><span class="tag" title="[Mythic – Chain Mail] Increases permanent damage reduction by +50% against area damage.">Shatterproof</span><span class="tag" title="[Mythic – Explosive Grenade] Second detonation with 90% damage in 50% of damage radius.">Epicentre</span></div></article>
+<article class="var"><h3>Contro fanteria senza scudo</h3><div class="swap">Spaccacorazze → Falciatore</div>
+  <div class="combo">Scale Armor + Guisarme</div><p>Merciless: +30% precisione e danno contro unità senza scudo; Interference rallenta il bersaglio.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:23.0%"></span></span>23%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:55.8%"></span></span>56%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">END</span></div>
+  <div><span class="tag" title="Has 40% chance to increase the attack speed by 20% for 5s after killing a target. 5s Cooldown.">Berserk</span><span class="tag" title="A hit has a 35% chance to reduce the target&#x27;s movement speed by -50% and attack speed by -50% for 0.9 seconds. 2s Cooldown.">Interference</span><span class="tag" title="[Mythic – Guisarme] Precision and Damage against unshielded units increases by 30%.">Merciless</span></div></article>
+<article class="var"><h3>Più cure, tank che si rigenera</h3><div class="swap">Scudo anti-tiro → Tank rigenerante</div>
+  <div class="combo">Lamellar Armor + Pavise Shield + Morning Star</div><p>Recovery: +40% cure ricevute. Con il Cappellano vicino dura più a lungo di quanto dica il suo punteggio.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:62.6%"></span></span>63%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:41.8%"></span></span>42%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">END</span></div>
+  <div><span class="tag" title="Resistance increased by 30%, but Attack Speed reduced by -10%.">Heavy</span><span class="tag" title="Has 25% chance to increase the armor by 30% for 1.1s after receiving damage. 3s Cooldown.">Tanky</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Lamellar Armor] Heal received increased by 40%.">Recovery</span><span class="tag" title="[Mythic – Pavise Shield] Block chance +25%.">Bulwark</span></div></article>
+<article class="var"><h3>Tank che contrattacca</h3><div class="swap">Muro → Duellante</div>
+  <div class="combo">Plate Armor + Parrying Dagger + Morning Star</div><p>Riposte: dopo una parata +60% di probabilità di critico per 4 s, quindi più Stun per il Boia. Meno difesa del Pavise.</p>
+  <div class="stats"><span>Sopravv. <span class="pct surv"><span class="track"><span class="fill" style="width:68.5%"></span></span>68%</span></span><span>Danno <span class="pct dmg"><span class="track"><span class="fill" style="width:67.5%"></span></span>68%</span></span></div>
+  <div class="meta">Attributi <span class="attr">STR</span><span class="attr">AGI</span><span class="attr">END</span><span class="attr">DEX</span></div>
+  <div><span class="tag" title="Resistance increased by 30%, but Attack Speed reduced by -10%.">Heavy</span><span class="tag" title="After making a parry, the crit chance is increased by 60% for 4 seconds. 6s Cooldown.">Riposte</span><span class="tag" title="A critical hit has a 50% chance to stun the target for 2 seconds. This also reduces Evasion by 100%. 5s cooldown.">Stun</span><span class="tag" title="[Mythic – Plate Armor] Reduces damage by +20% for 15s after killing an enemy. Twice Stackable.">Blood Armor</span></div></article>
+  </div>
+
+  <h2>Da sapere</h2>
+  <div class="note">
+    <p><b>Posizioni:</b> il wiki non spiega come funzionano file e posizioni nello schieramento del gioco. Le linee sono
+      un suggerimento tattico basato sulla portata delle armi (lance e martelli lunghi da 2,2–3,6 m possono colpire da
+      dietro i tank) e sul raggio del Thurible (5 m). Verifica nel gioco quante unità puoi schierare e come.</p>
+    <p><b>Numeri:</b> Sopravv. % e Danno % sono quelli del database (stime, rispetto alla combo migliore). Non tengono
+      conto delle sinergie: il valore reale di Boia, Arciere e tank cresce quando lavorano insieme, ed è proprio lo
+      scopo di questo schieramento. Il Cappellano non ha punteggi perché la tabella del supporto sul wiki ha le colonne
+      disallineate: ne usiamo solo i perk.</p>
+    <p><b>Attributi:</b> i soldati di seconda e terza linea chiedono quasi tutti AGI, INT o DEX oltre a STR/END:
+      controlla gli attributi dei tuoi soldati prima di assegnare le combo.</p>
+  </div>
+</main>
+</body>
+</html>

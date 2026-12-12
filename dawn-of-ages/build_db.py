@@ -1,6 +1,6 @@
 """Build a ranked database of equipment combos for Dawn of Ages, from the item stats in items.json.
 
-Combos: armor (light, medium, heavy) + left hand (shield or off-hand item) + one-hand weapon,
+Combos: armor (light, medium, heavy) + left hand (shield, or off-hand weapon = dual wield) + one-hand weapon,
         and armor + two-hand weapon (melee, bows, crossbows, firearms, grenades), left hand empty.
 
 Usage:  python3 build_db.py
@@ -41,6 +41,9 @@ CRIT_VALUE = 0.5                 # 1% crit ~ 0.5% damage
 ARMOR_PIERCING_VALUE = 0.5       # 1% armor piercing ~ 0.5% damage
 AREA_CHANCE_VALUE = 0.5          # 1% area chance ~ 0.5% damage
 DAMAGE_RADIUS_VALUE = 0.25       # each metre of blast radius ~ +25% damage (more targets hit)
+# Dual wield: the wiki gives no attack speed for off-hand daggers, nor how often thrown javelins are used.
+OFFHAND_ATTACK_SHARE = 0.5       # off-hand dagger strikes at half the main weapon's attack rate
+THROW_WINDOW_S = 60              # javelin ammo is spread over one minute of battle
 
 # Two-hand weapons leave the left hand empty.
 EMPTY_HAND = {"name": "— (due mani)", "slot": "none", "type": "Nessuno", "subtype": "Nessuno",
@@ -60,7 +63,8 @@ class Combo:
 
 def load_items(path: Path = HERE / "items.json") -> dict[str, list[dict]]:
     data = json.loads(path.read_text(encoding="utf-8"))
-    slots: dict[str, list[dict]] = {"armor": [], "shield": [], "offhand": [], "weapon": [], "weapon2h": []}
+    slots: dict[str, list[dict]] = {"armor": [], "shield": [], "offhand": [], "weapon": [], "weapon2h": [],
+                                     "support": []}
     for item in data["items"]:
         slots[item["slot"]].append(item)
     missing = [k for k, v in slots.items() if not v]
@@ -98,7 +102,7 @@ def required_attributes(combo: Combo) -> list[str]:
 
 
 def hands(combo: Combo) -> str:
-    return {"shield": "1 mano + scudo", "offhand": "1 mano + mano sinistra", "none": "2 mani"}[combo.left["slot"]]
+    return {"shield": "1 mano + scudo", "offhand": "Doppia arma", "none": "2 mani"}[combo.left["slot"]]
 
 
 def is_heavy(combo: Combo) -> bool:
@@ -151,9 +155,20 @@ def weapon_dps(weapon: dict) -> float:
     return stat(weapon, "Damage") * stat(weapon, "Attack per Minute") / 60
 
 
+def offhand_dps(combo: Combo) -> float:
+    """Estimated damage per second of a left-hand weapon (dual wield); 0 for shields and empty hands."""
+    left = combo.left
+    if left["slot"] != "offhand":
+        return 0.0
+    ammo = stat(left, "Ammunition")
+    if ammo:
+        return stat(left, "Damage") * ammo / THROW_WINDOW_S
+    return stat(left, "Damage") * OFFHAND_ATTACK_SHARE * stat(combo.weapon, "Attack per Minute") / 60
+
+
 def offense(combo: Combo, mythic: bool) -> float:
     weapon = combo.weapon
-    value = weapon_dps(weapon) * (HEAVY_ATTACK_SPEED if is_heavy(combo) else 1)
+    value = (weapon_dps(weapon) + offhand_dps(combo)) * (HEAVY_ATTACK_SPEED if is_heavy(combo) else 1)
     value *= (1 + total(combo, "Precision") / 100) * (NOTCH_BONUS if notch_active(combo) else 1)
     value *= 1 + CRIT_VALUE * total(combo, "Crit Chance") / 100
     value *= 1 + ARMOR_PIERCING_VALUE * (stat(weapon, "Armor Piercing(%)") + stat(combo.left, "Armor Piercing(%)")) / 100
@@ -191,7 +206,8 @@ def combo_row(combo: Combo, surv_n: float, off_n: float, mythic: bool) -> dict:
         "blunt_armor": blunt, "slash_armor": slash, "thrust_armor": thrust,
         "block_pct": block_chance(combo, mythic), "resistance": round(resistance(combo), 1),
         "evasion": total(combo, "Evasion"), "precision": total(combo, "Precision"),
-        "weapon_dps": round(weapon_dps(combo.weapon), 1), "range_m": stat(combo.weapon, "Range(M)"),
+        "weapon_dps": round(weapon_dps(combo.weapon), 1), "offhand_dps": round(offhand_dps(combo), 1),
+        "range_m": stat(combo.weapon, "Range(M)"),
         "weight": total(combo, "Weight"),
         "perks": ", ".join(perks(combo, mythic)),
     }

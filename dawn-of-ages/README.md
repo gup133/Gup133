@@ -9,14 +9,15 @@ considerato **Mythic** (perk base + perk extra Mythic).
 ## Cosa contiene
 
 2596 combinazioni:
-- 11 armature (4 leggere, 4 medie, 3 pesanti) × 12 oggetti per la mano sinistra (9 scudi + Javelin, Stiletto,
-  Parrying Dagger) × 17 armi a una mano = 2244
+- 11 armature (4 leggere, 4 medie, 3 pesanti) × 9 scudi × 17 armi a una mano = 1683
+- 11 armature × 3 armi per la mano sinistra (Stiletto, Parrying Dagger, Javelin) × 17 armi a una mano = 561 **doppie armi**
 - 11 armature × 32 armi a due mani (19 da mischia + 3 archi, 4 balestre, 3 armi da fuoco, 3 granate) = 352
 
 **Oggetti unici (dei comandanti):** non sono inclusi. Il wiki non ne riporta le statistiche: li nomina soltanto
 (es. Ulfberht, "equipaggiamento esclusivo dei comandanti"). Le 17 pagine del wiki sono state controllate tutte.
 
-**Stendardi e armi di supporto** a due mani non sono inclusi.
+**Stendardi e armi di supporto** non sono nella classifica: la loro tabella sul wiki ha le colonne disallineate, quindi
+in `items.json` ne sono salvati solo perk e attributi (usati nello schieramento per il Cappellano).
 
 ## Colonne principali della pagina HTML
 
@@ -38,25 +39,26 @@ confrontare tra loro le armi a distanza, che fanno meno danni al secondo ma colp
 
 | # | Armatura | Mano sinistra | Arma | Attributi richiesti | Sopravv. % | Danno % | Tank score |
 |---|---|---|---|---|---|---|---|
-| 1 | Plate Armor | Pavise Shield | Cutlass | STR, AGI, END, INT | 100.0 | 41.5 | 82.5 |
-| 2 | Plate Armor | Pavise Shield | Morning Star | STR, END | 91.9 | 50.7 | 79.5 |
-| 3 | Plate Armor | Pavise Shield | Scimitar | STR, AGI, END | 98.5 | 31.3 | 78.3 |
-| 4 | Plate Armor | Pavise Shield | Mace | STR, END | 90.2 | 40.4 | 75.3 |
-| 5 | Plate Armor | Pavise Shield | War Axe | STR, AGI, END | 90.2 | 40.0 | 75.2 |
-| 6 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 90.2 | 36.3 | 74.0 |
-| 7 | Plate Armor | Pavise Shield | Doloire | STR, END | 90.2 | 34.4 | 73.5 |
-| 8 | Plate Armor | Pavise Shield | Messer | STR, AGI, END, INT | 90.2 | 33.9 | 73.3 |
-| 9 | Plate Armor | Pavise Shield | Club | STR, END | 90.2 | 33.5 | 73.2 |
-| 10 | Plate Armor | Oval Shield | Cutlass | STR, AGI, END, INT | 86.7 | 41.1 | 73.0 |
+| 1 | Plate Armor | Pavise Shield | Cutlass | STR, AGI, END, INT | 100.0 | 33.4 | 80.0 |
+| 2 | Plate Armor | Pavise Shield | Scimitar | STR, AGI, END | 98.5 | 25.2 | 76.5 |
+| 3 | Plate Armor | Pavise Shield | Morning Star | STR, END | 91.9 | 40.8 | 76.5 |
+| 4 | Plate Armor | Pavise Shield | Mace | STR, END | 90.2 | 32.5 | 72.9 |
+| 5 | Plate Armor | Pavise Shield | War Axe | STR, AGI, END | 90.2 | 32.2 | 72.8 |
+| 6 | Plate Armor | Pavise Shield | Shepherds Axe | STR, AGI, END | 90.2 | 29.2 | 71.9 |
+| 7 | Plate Armor | Pavise Shield | Doloire | STR, END | 90.2 | 27.7 | 71.5 |
+| 8 | Plate Armor | Pavise Shield | Messer | STR, AGI, END, INT | 90.2 | 27.3 | 71.3 |
+| 9 | Plate Armor | Pavise Shield | Club | STR, END | 90.2 | 26.9 | 71.2 |
+| 10 | Plate Armor | Pavise Shield | Seax | STR, AGI, END, INT | 90.2 | 26.2 | 71.0 |
 
 Se vuoi una build solo **STR/END**, la migliore è Plate Armor + Pavise Shield + **Morning Star**
-(sopravvivenza 91.9%, danno 50.7%).
+(sopravvivenza 91.9%, danno 40.8%, #3).
 
 ## File
 
 | File | Contenuto |
 |---|---|
 | `classifica_mitica.html` | Database HTML ordinabile (oggetti Mythic) |
+| `schieramento.html` | Schieramento di 9 unità con le sinergie tra le combo (generato da `build_formation.py` + `schieramento_template.html`) |
 | `items.json` | Tutti gli oggetti: statistiche, attributi richiesti, perk e perk Mythic |
 | `tank_combos.sqlite` | Database SQLite: tabelle `items`, `combos_legendary`, `combos_mythic` |
 | `tank_combos_legendary.csv` / `tank_combos_mythic.csv` | Classifiche complete (perk base / con perk Mythic) |
@@ -76,7 +78,9 @@ Il gioco non pubblica le formule di danno: i punteggi sono un modello ragionato,
   - Resistenza = somma degli oggetti; perk *Heavy* +30%; *Notch* (Bouche + arma da mischia Thrust) +20%
 - **Danno** = Danno × attacchi/s (−10% con *Heavy*) × (1 + Precisione/100) × critico × perforazione armatura
   × probabilità di area × raggio di esplosione (+25% per metro) × perk
-- Il danno degli oggetti della mano sinistra (pugnali, giavellotto) non è conteggiato: contano solo le loro statistiche e i perk.
+- **Doppia arma**: secondo il wiki nella mano sinistra vanno solo Stiletto, Parrying Dagger e Javelin. Il loro danno è
+  stimato (colonna `offhand_dps`): i pugnali colpiscono a metà del ritmo dell'arma principale (il wiki non ne dà la
+  velocità d'attacco), i 3 lanci del Javelin sono distribuiti su un minuto di battaglia (costanti in `build_db.py`).
 
 Note sui dati del wiki:
 - Nelle tabelle delle spade e delle lance a due mani l'intestazione ha meno colonne delle righe: è stata aggiunta

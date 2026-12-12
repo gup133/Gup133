@@ -12,7 +12,7 @@ SLOTS = {
     "One Hand(Right Hand) - Swords": "weapon", "One Hand(Right Hand) - Maces": "weapon",
     "One Hand(Right Hand) - Axes": "weapon", "One Hand(Right Hand) - Spears": "weapon",
     "Two Hand - Swords": "weapon2h", "Two Hand - Maces": "weapon2h", "Two Hand - Axes": "weapon2h",
-    "Two Hand - Spears": "weapon2h", "Two Hand - Ranged": "weapon2h",
+    "Two Hand - Spears": "weapon2h", "Two Hand - Ranged": "weapon2h", "Two Hand - Support": "support",
     "Off Hand(Left Hand) - Ranged/Sword": "offhand",
     "Off Hand(Left Hand) - Light Shields": "shield", "Off Hand(Left Hand) - Medium Shields": "shield",
     "Off Hand(Left Hand) - Heavy Shields": "shield",
@@ -52,7 +52,11 @@ def value_columns(table: dict) -> list[str]:
 
 
 def to_item(row: list[str], slot: str, columns: list[str]) -> dict:
-    values, perk = row[7:7 + len(columns)], row[7 + len(columns):]
+    if slot == "support":
+        # The support table rows have more cells than its header: keep the raw values, use only the perks.
+        values, perk, columns = [], row[-4:], []
+    else:
+        values, perk = row[7:7 + len(columns)], row[7 + len(columns):]
     if len(perk) != 4:
         raise ValueError(f"{row[0]}: expected 4 perk cells, got {len(perk)}")
     clean = lambda s: None if s.strip() == "/" else s.replace("'''", "").strip()
@@ -80,7 +84,8 @@ def main(tables_path: str, out_path: str) -> None:
         "note": ("All stats are taken from the Epoch screen using Legendary items at level 5.9. "
                  "Two-hand sword and spear tables: the wiki header lacks columns present in the rows; "
                  "'Charge DMG(%)' was added (as in the one-hand tables) and the spear column the wiki does "
-                 "not name is kept as 'Unlabeled'. The wiki lists no stats for unique/commander items."),
+                 "not name is kept as 'Unlabeled'. Support items: the rows do not match the header, so only their "
+                 "perks and attributes are kept. The wiki lists no stats for unique/commander items."),
         "retrieved": "2026-12-12",
         "items": items,
     }

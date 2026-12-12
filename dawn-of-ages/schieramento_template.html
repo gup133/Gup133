@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn of Ages – Schieramento con sinergie tra combo</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e2ddd3;
+    --accent: #8a5a12; --accent-soft: #f3e7d2; --surv: #3f7fb5; --dmg: #c0563a;
+    --l1: #8a5a12; --l2: #2f6f6a; --l3: #7a3fb0; --sup: #2f7d4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a; --panel: #201f24; --ink: #ece9e3; --muted: #a39d92; --line: #34323a;
+      --accent: #e0b062; --accent-soft: #3a2f1d; --surv: #6fa8dc; --dmg: #e0866d;
+      --l1: #e0b062; --l2: #6cc3bb; --l3: #c79cf0; --sup: #6cc392;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  h2 { margin: 36px 0 12px; font-size: 18px; }
+  h3 { margin: 0; font-size: 15px; }
+  .sub { color: var(--muted); max-width: 860px; margin: 0; }
+  a { color: inherit; }
+  .board { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 20px; }
+  .enemy { text-align: center; font-weight: 700; letter-spacing: .2em; color: var(--dmg); padding: 6px; border: 1px dashed var(--dmg);
+           border-radius: 8px; margin-bottom: 14px; font-size: 12px; }
+  .row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rowlbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .tokens { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .token { display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 14px; border-radius: 999px;
+           border: 2px solid currentColor; background: var(--bg); font-weight: 600; transition: transform .15s; }
+  .token:hover, .token:focus-visible { transform: translateY(-2px); }
+  .token b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--panel); background: var(--c); }
+  .l1 { --c: var(--l1); } .l2 { --c: var(--l2); } .l3 { --c: var(--l3); } .sup { --c: var(--sup); }
+  .l1, .l2, .l3, .sup { color: var(--c); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .unit, .syn, .var { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; scroll-margin-top: 16px; }
+  .unit:target { outline: 2px solid var(--accent); }
+  .unit header { display: flex; gap: 10px; align-items: center; }
+  .uid { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; font-weight: 700; flex: none; }
+  #u-S .uid { color: var(--sup); }
+  .combo { color: var(--muted); font-size: 13px; }
+  .unit p, .syn p, .var p { margin: 8px 0; }
+  .stats { display: flex; gap: 16px; font-size: 13px; margin: 6px 0; }
+  .pct { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+  .track { width: 60px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; display: inline-block; }
+  .fill { display: block; height: 100%; }
+  .surv .fill { background: var(--surv); } .dmg .fill { background: var(--dmg); }
+  .meta { font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+  .attr { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 4px; border-radius: 4px; border: 1px solid var(--line);
+          margin-left: 3px; color: var(--ink); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: var(--accent-soft);
+         color: var(--accent); margin: 2px 3px 0 0; cursor: help; }
+  .syn h3 { display: flex; gap: 8px; align-items: center; }
+  .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--panel); font-size: 12px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin-top: 6px; }
+  .flow a { text-decoration: none; border-bottom: 1px dotted var(--muted); }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .matrix { border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+  .matrix th, .matrix td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; font-variant-numeric: tabular-nums; }
+  .matrix thead th { font-size: 12px; color: var(--muted); }
+  .matrix td.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .swap { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; color: var(--muted); }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Schieramento con sinergie tra combo</h1>
+  <p class="sub">Un esercito di 9 unità costruito attorno ai due tank: ogni combo è scelta per quello che fa agli altri,
+    non solo per i suoi numeri. Tutti gli oggetti sono considerati Mythic. Clicca un'unità per vederne la scheda;
+    passa il mouse sui perk per leggerli.</p>
+
+  <section class="board" aria-label="Schieramento">
+__BOARD__
+  </section>
+
+  <h2>Le sinergie</h2>
+  <div class="grid">
+__SYNERGIES__
+  </div>
+
+  <h2>Le unità</h2>
+  <div class="grid">
+__UNITS__
+  </div>
+
+  <h2>Chi aiuta chi</h2>
+  <p class="sub" style="margin-bottom:10px">Ogni numero è una sinergia della sezione sopra: la riga è l'unità che aiuta, la colonna quella aiutata.</p>
+__MATRIX__
+
+  <h2>Varianti</h2>
+  <div class="grid">
+__VARIANTS__
+  </div>
+
+  <h2>Da sapere</h2>
+  <div class="note">
+    <p><b>Posizioni:</b> il wiki non spiega come funzionano file e posizioni nello schieramento del gioco. Le linee sono
+      un suggerimento tattico basato sulla portata delle armi (lance e martelli lunghi da 2,2–3,6 m possono colpire da
+      dietro i tank) e sul raggio del Thurible (5 m). Verifica nel gioco quante unità puoi schierare e come.</p>
+    <p><b>Numeri:</b> Sopravv. % e Danno % sono quelli del database (stime, rispetto alla combo migliore). Non tengono
+      conto delle sinergie: il valore reale di Boia, Arciere e tank cresce quando lavorano insieme, ed è proprio lo
+      scopo di questo schieramento. Il Cappellano non ha punteggi perché la tabella del supporto sul wiki ha le colonne
+      disallineate: ne usiamo solo i perk.</p>
+    <p><b>Attributi:</b> i soldati di seconda e terza linea chiedono quasi tutti AGI, INT o DEX oltre a STR/END:
+      controlla gli attributi dei tuoi soldati prima di assegnare le combo.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -20,7 +20,8 @@ def combo(armor: str, left: str | None, weapon: str, two_hand: bool = False) -> 
 
 def test_loads_all_wiki_items():
     counts = {k: len(v) for k, v in SLOTS.items()}
-    assert counts == {"armor": 11, "shield": 9, "offhand": 3, "weapon": 17, "weapon2h": 32}
+    assert counts == {"armor": 11, "shield": 9, "offhand": 3, "weapon": 17, "weapon2h": 32,
+                      "support": 6}
 
 
 def test_bows_and_firearms_are_included():
@@ -72,7 +73,7 @@ def test_sqlite_contains_items_and_rankings(tmp_path):
     path = tmp_path / "t.sqlite"
     b.write_sqlite(path, SLOTS, {"combos_legendary": b.score_all(SLOTS, mythic=False)})
     with sqlite3.connect(path) as db:
-        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 72
+        assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 78
         assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == COMBO_COUNT
 
 
@@ -81,3 +82,20 @@ def test_html_page_embeds_mythic_rows():
     page = build_html.render(rows, build_html.perk_glossary(SLOTS))
     assert "__DATA__" not in page and "__COUNT__" not in page
     assert rows[0]["shield"] == "Pavise Shield" and "Bulwark" in rows[0]["mythic_perks"]
+
+
+def test_dual_wield_adds_off_hand_damage():
+    dual = combo("Plate Armor", "Stiletto", "Mace")
+    assert b.hands(dual) == "Doppia arma"
+    mace_apm = by_name("weapon", "Mace")["stats"]["Attack per Minute"]
+    assert b.offhand_dps(dual) == 333 * b.OFFHAND_ATTACK_SHARE * mace_apm / 60
+    assert b.offhand_dps(combo("Plate Armor", "Javelin", "Mace")) == 860 * 3 / b.THROW_WINDOW_S
+    assert b.offhand_dps(combo("Plate Armor", "Pavise Shield", "Mace")) == 0
+
+
+def test_formation_units_exist_in_database():
+    import build_formation
+
+    data = build_formation.resolve(SLOTS)
+    assert len(data["units"]) == 9 and len(data["variants"]) == 4
+    assert "__" not in build_formation.render(data).split("<main>")[1]
