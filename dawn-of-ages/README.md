@@ -14,6 +14,8 @@ Sono state valutate **tutte le 459 combinazioni** possibili:
 | `tank_combos.sqlite` | Database SQLite: tabelle `items`, `combos_legendary`, `combos_mythic` |
 | `tank_combos_legendary.csv` | Classifica completa con i perk base |
 | `tank_combos_mythic.csv` | Classifica completa includendo i perk extra Mythic |
+| `classifica_mitica.html` | **Classifica HTML ordinabile e filtrabile, con tutti gli oggetti Mythic** (apri nel browser) |
+| `build_html.py` | Rigenera la pagina HTML (`python3 build_html.py`) |
 | `build_db.py` | Script che calcola punteggi e rigenera database/CSV (`python3 build_db.py`) |
 | `test_build_db.py` | Test (`python3 -m pytest test_build_db.py`) |
 

@@ -47,3 +47,13 @@ def test_sqlite_contains_items_and_rankings(tmp_path):
     with sqlite3.connect(path) as db:
         assert db.execute("SELECT COUNT(*) FROM items").fetchone()[0] == 29
         assert db.execute("SELECT COUNT(*) FROM combos_legendary").fetchone()[0] == 459
+
+
+def test_html_ranking_uses_mythic_perks():
+    import build_html
+
+    rows = build_html.build_rows(SLOTS)
+    page = build_html.render(rows, build_html.perk_glossary(SLOTS))
+    assert "__DATA__" not in page and "__COUNT__" not in page
+    assert rows[0]["armor"] == "Plate Armor" and rows[0]["shield"] == "Pavise Shield"
+    assert "Bulwark" in rows[0]["mythic_perks"]

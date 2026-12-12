@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn of Ages – Classifica combo Tank (oggetti Mythic)</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e2ddd3;
+    --accent: #8a5a12; --accent-soft: #f3e7d2; --mythic: #7a3fb0; --mythic-soft: #efe5f8;
+    --good: #2f7d4f; --bar: #c99a4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17161a; --panel: #201f24; --ink: #ece9e3; --muted: #a39d92; --line: #34323a;
+      --accent: #e0b062; --accent-soft: #3a2f1d; --mythic: #c79cf0; --mythic-soft: #2e2440;
+      --good: #6cc392; --bar: #b8893c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .sub { color: var(--muted); margin: 0; max-width: 900px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 12px 24px 40px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+  .pick { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+          border-radius: 10px; padding: 12px 14px; }
+  .pick h2 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+  .pick .combo { font-size: 16px; font-weight: 600; }
+  .pick .why { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: var(--panel);
+              border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 3px; }
+  select, input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+                  background: var(--bg); color: var(--ink); min-width: 150px; }
+  .count { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .wrap { overflow: auto; max-height: 75vh; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1150px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--panel); font-size: 12px; color: var(--muted);
+       cursor: pointer; user-select: none; }
+  th:hover { color: var(--ink); }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th[aria-sort="ascending"]::after { content: " ▲"; color: var(--accent); }
+  th[aria-sort="descending"]::after { content: " ▼"; color: var(--accent); }
+  tbody tr:hover { background: var(--accent-soft); }
+  tr.top td:first-child { font-weight: 700; color: var(--accent); }
+  .score { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+  .score .b { height: 6px; border-radius: 3px; background: var(--bar); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px;
+         background: var(--accent-soft); color: var(--accent); margin-right: 3px; cursor: help; }
+  .tag.m { background: var(--mythic-soft); color: var(--mythic); border: 1px solid var(--mythic); }
+  .fit-full { color: var(--good); font-weight: 600; }
+  .muted { color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; margin-top: 16px; max-width: 900px; }
+  footer code { font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Classifica combo Tank – tutti gli oggetti Mythic</h1>
+  <p class="sub">Armatura pesante + scudo + arma a una mano: __COUNT__ combinazioni, calcolate con il perk base <b>e</b>
+    il perk extra Mythic di ogni oggetto, evidenziato in <span class="tag m">viola</span>. Clicca sulle intestazioni per ordinare;
+    passa il mouse sui perk per leggerne la descrizione.</p>
+</header>
+<main>
+  <section class="picks" id="picks" aria-label="Tank consigliati"></section>
+
+  <section class="controls" aria-label="Filtri">
+    <label>Cerca <input id="q" type="search" placeholder="es. Pavise, Mace…"></label>
+    <label>Armatura <select id="f-armor"><option value="">Tutte</option></select></label>
+    <label>Scudo <select id="f-shield"><option value="">Tutti</option></select></label>
+    <label>Classe scudo <select id="f-sclass"><option value="">Tutte</option></select></label>
+    <label>Tipo arma <select id="f-wclass"><option value="">Tutti</option></select></label>
+    <label>Attributi arma STR/END
+      <select id="f-fit"><option value="">Qualsiasi</option><option value="full">Solo STR/END completi</option></select>
+    </label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <div class="wrap">
+    <table id="t">
+      <thead><tr>
+        <th class="num" data-k="rank" data-t="n">#</th>
+        <th data-k="armor">Armatura</th>
+        <th data-k="shield">Scudo</th>
+        <th data-k="weapon">Arma</th>
+        <th class="num" data-k="tank_score" data-t="n">Tank score</th>
+        <th class="num" data-k="survival_score" data-t="n">Sopravv.</th>
+        <th class="num" data-k="offense_score" data-t="n">Offesa</th>
+        <th class="num" data-k="block_pct" data-t="n">Block %</th>
+        <th class="num" data-k="resistance" data-t="n">Resist.</th>
+        <th class="num" data-k="blunt_armor" data-t="n">Arm. Blunt</th>
+        <th class="num" data-k="slash_armor" data-t="n">Arm. Slash</th>
+        <th class="num" data-k="thrust_armor" data-t="n">Arm. Thrust</th>
+        <th class="num" data-k="evasion" data-t="n">Evas.</th>
+        <th class="num" data-k="precision" data-t="n">Prec.</th>
+        <th class="num" data-k="weapon_dps" data-t="n">DPS arma</th>
+        <th class="num" data-k="weight" data-t="n">Peso</th>
+        <th class="num" data-k="str_end_fit">STR/END</th>
+        <th data-k="perks">Perk</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p><b>Fonte:</b> dawn-of-ages.fandom.com/wiki/Item_List. Il wiki riporta le statistiche degli oggetti Legendary a livello 5.9:
+      qui si assumono le stesse statistiche numeriche, con in più il perk Mythic. Se le versioni Mythic hanno statistiche base
+      più alte, i valori assoluti cambiano ma l'effetto dei perk resta lo stesso.</p>
+    <p><b>Punteggio (stima):</b> Tank score = 70% Sopravvivenza + 30% Offesa, ciascuna normalizzata (migliore = 100).
+      Sopravvivenza = armatura media (75%) e del tipo più debole (25%) × 1/(1−block) × (1+resistenza/100) × evasione × perk.
+      Offesa = danno × attacchi/s × precisione × critico × perk. I perk condizionali hanno moltiplicatori stimati
+      (es. <i>Bulwark</i> +25% block, <i>Missile Cover</i> +10% block, <i>Slow but Steady</i> ×1.25, <i>Rainproof</i> ×1.10,
+      <i>Blood Armor</i> ×1.10, <i>Paralyze</i> ×1.06): vedi <code>build_db.py</code>.
+      STR/END = quanti attributi richiesti dall'arma coincidono con quelli di armatura e scudo pesanti.</p>
+  </footer>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const { rows, perks } = JSON.parse(document.getElementById("data").textContent);
+  const tbody = document.querySelector("#t tbody");
+  const headers = [...document.querySelectorAll("#t th")];
+  const $ = (id) => document.getElementById(id);
+  const filters = { armor: $("f-armor"), shield: $("f-shield"), shield_class: $("f-sclass"), weapon_class: $("f-wclass") };
+  let sortKey = "rank", sortDir = 1;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isFullFit = (fit) => { const [a, b] = fit.split("/"); return a === b; };
+
+  for (const [key, el] of Object.entries(filters)) {
+    [...new Set(rows.map((r) => r[key]))].sort().forEach((v) => el.add(new Option(v, v)));
+  }
+
+  function perkTags(r) {
+    return r.perks.split(", ").map((p) => {
+      const mythic = r.mythic_perks.includes(p);
+      return `<span class="tag${mythic ? " m" : ""}" title="${esc(perks[p] || p)}">${esc(p)}</span>`;
+    }).join("");
+  }
+
+  function scoreCell(v) {
+    return `<div class="score"><span>${v.toFixed(1)}</span><span class="b" style="width:${Math.max(4, v * 0.6)}px"></span></div>`;
+  }
+
+  function rowHtml(r) {
+    const fitCls = isFullFit(r.str_end_fit) ? "fit-full" : "muted";
+    return `<tr class="${r.rank <= 2 ? "top" : ""}">
+      <td class="num">${r.rank}</td><td>${esc(r.armor)}</td>
+      <td>${esc(r.shield)} <span class="muted">(${esc(r.shield_class)})</span></td>
+      <td>${esc(r.weapon)} <span class="muted">(${esc(r.weapon_class)})</span></td>
+      <td class="num">${scoreCell(r.tank_score)}</td>
+      <td class="num">${r.survival_score.toFixed(1)}</td><td class="num">${r.offense_score.toFixed(1)}</td>
+      <td class="num">${r.block_pct}</td><td class="num">${r.resistance}</td>
+      <td class="num">${r.blunt_armor}</td><td class="num">${r.slash_armor}</td><td class="num">${r.thrust_armor}</td>
+      <td class="num">${r.evasion}</td><td class="num">${r.precision}</td><td class="num">${r.weapon_dps}</td>
+      <td class="num">${r.weight}</td><td class="num ${fitCls}">${esc(r.str_end_fit)}</td>
+      <td>${perkTags(r)}</td></tr>`;
+  }
+
+  function visibleRows() {
+    const q = $("q").value.trim().toLowerCase();
+    const fullFit = $("f-fit").value === "full";
+    return rows.filter((r) =>
+      Object.entries(filters).every(([k, el]) => !el.value || r[k] === el.value) &&
+      (!fullFit || isFullFit(r.str_end_fit)) &&
+      (!q || `${r.armor} ${r.shield} ${r.weapon} ${r.perks}`.toLowerCase().includes(q)));
+  }
+
+  function render() {
+    const numeric = headers.find((h) => h.dataset.k === sortKey)?.dataset.t === "n";
+    const list = visibleRows().sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      return sortDir * (numeric ? x - y : String(x).localeCompare(String(y)));
+    });
+    tbody.innerHTML = list.map(rowHtml).join("");
+    $("count").textContent = `${list.length} di ${rows.length} combo`;
+    headers.forEach((h) => h.setAttribute("aria-sort", h.dataset.k === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+  }
+
+  headers.forEach((h) => h.addEventListener("click", () => {
+    const k = h.dataset.k;
+    if (k === sortKey) sortDir = -sortDir;
+    else { sortKey = k; sortDir = (h.dataset.t === "n" && k !== "rank") ? -1 : 1; }
+    render();
+  }));
+  [$("q"), $("f-fit"), ...Object.values(filters)].forEach((el) => el.addEventListener("input", render));
+
+  const pickText = [
+    "Miglior punteggio complessivo: difesa altissima e buon danno.",
+    "Seconda scelta: massima sopravvivenza, meno danno.",
+  ];
+  $("picks").innerHTML = rows.slice(0, 2).map((r, i) => `
+    <div class="pick"><h2>Tank ${i + 1} · score ${r.tank_score.toFixed(1)}</h2>
+      <div class="combo">${esc(r.armor)} + ${esc(r.shield)} + ${esc(r.weapon)}</div>
+      <div class="why">${pickText[i]} Block ${r.block_pct}% · Resistenza ${r.resistance} · DPS arma ${r.weapon_dps}</div>
+      <div style="margin-top:6px">${perkTags(r)}</div></div>`).join("");
+
+  render();
+})();
+</script>
+</body>
+</html>
